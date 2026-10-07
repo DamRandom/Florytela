@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { createWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -47,6 +47,9 @@ export function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  const isDeluxePage = pathname === "/linea/deluxe";
+  const isDarkNav = isDeluxePage && !scrolled && !mobileMenuOpen;
+
   return (
     <>
       <header
@@ -54,6 +57,8 @@ export function Navbar() {
           "fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-out",
           scrolled || mobileMenuOpen
             ? "bg-ivory/95 backdrop-blur-md shadow-xs border-b border-beige-light py-3 sm:py-3.5"
+            : isDarkNav
+            ? "bg-[#120406]/85 backdrop-blur-md border-b border-[#550B14]/40 py-3 sm:py-3.5 shadow-md"
             : "bg-transparent py-4 sm:py-6"
         )}
       >
@@ -65,10 +70,22 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="group flex flex-col items-start focus:outline-none active:scale-98 transition-transform"
             >
-              <span className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-burgundy transition-colors duration-300">
+              <span
+                className={cn(
+                  "font-serif text-2xl sm:text-3xl font-medium tracking-tight transition-colors duration-300",
+                  isDarkNav ? "text-[#FAF7F5]" : "text-burgundy"
+                )}
+              >
                 Florytela
               </span>
-              <span className="text-[9px] sm:text-[10px] tracking-[0.28em] uppercase text-taupe font-medium -mt-1 group-hover:text-burgundy/70 transition-colors duration-300">
+              <span
+                className={cn(
+                  "text-[9px] sm:text-[10px] tracking-[0.28em] uppercase font-medium -mt-1 transition-colors duration-300",
+                  isDarkNav
+                    ? "text-rose-200/70 group-hover:text-rose-100"
+                    : "text-taupe group-hover:text-burgundy/70"
+                )}
+              >
                 by Adriana Martínez
               </span>
             </Link>
@@ -76,21 +93,34 @@ export function Navbar() {
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
               {/* Las tres líneas — destacadas */}
-              <div className="flex items-center gap-1 border border-beige-light rounded-none bg-ivory/60 px-1 py-0.5">
+              <div
+                className={cn(
+                  "flex items-center gap-1 border px-1 py-0.5",
+                  isDarkNav
+                    ? "border-[#550B14]/50 bg-[#1A070C]/80"
+                    : "border-beige-light bg-ivory/60"
+                )}
+              >
                 {lineaLinks.map((link) => {
                   const isActive = pathname === link.href;
+                  const isDeluxeLink = link.href === "/linea/deluxe";
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "relative px-3 py-1.5 text-xs uppercase tracking-[0.14em] font-medium transition-all duration-200",
+                        "relative px-3 py-1.5 text-xs uppercase tracking-[0.14em] font-medium transition-all duration-200 inline-flex items-center gap-1",
                         isActive
-                          ? "bg-burgundy text-ivory"
+                          ? "bg-burgundy text-ivory shadow-xs ring-1 ring-burgundy-deep"
+                          : isDarkNav
+                          ? "text-rose-200/75 hover:text-white hover:bg-[#550B14]/40"
                           : "text-charcoal/80 hover:text-burgundy hover:bg-beige-light/60"
                       )}
                     >
-                      {link.label}
+                      {isActive && isDeluxeLink && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-300 animate-pulse" />
+                      )}
+                      <span>{link.label}</span>
                     </Link>
                   );
                 })}
@@ -106,7 +136,11 @@ export function Navbar() {
                     className={cn(
                       "relative text-xs uppercase tracking-[0.16em] font-medium py-1 transition-colors duration-300",
                       isActive
-                        ? "text-burgundy font-semibold"
+                        ? isDarkNav
+                          ? "text-rose-200 font-semibold"
+                          : "text-burgundy font-semibold"
+                        : isDarkNav
+                        ? "text-rose-200/75 hover:text-white"
                         : "text-charcoal/70 hover:text-burgundy"
                     )}
                   >
@@ -114,7 +148,10 @@ export function Navbar() {
                     {isActive && (
                       <motion.div
                         layoutId="nav-underline"
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-burgundy"
+                        className={cn(
+                          "absolute bottom-0 left-0 right-0 h-0.5",
+                          isDarkNav ? "bg-rose-300" : "bg-burgundy"
+                        )}
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -127,7 +164,12 @@ export function Navbar() {
             <div className="hidden sm:flex items-center gap-3">
               <Link
                 href="/catalogo"
-                className="inline-flex items-center gap-2 bg-burgundy hover:bg-burgundy-deep text-ivory px-4 py-2.5 text-xs uppercase tracking-[0.12em] font-medium transition-all duration-300 shadow-xs"
+                className={cn(
+                  "inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-[0.12em] font-medium transition-all duration-300 shadow-xs",
+                  isDarkNav
+                    ? "bg-[#550B14] hover:bg-[#720E1C] text-ivory border border-rose-400/30"
+                    : "bg-burgundy hover:bg-burgundy-deep text-ivory"
+                )}
               >
                 <span>Ver catálogo</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -137,7 +179,12 @@ export function Navbar() {
             {/* Mobile Menu Toggle - Touch friendly min 44px */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 -mr-1.5 lg:hidden text-charcoal hover:text-burgundy focus:outline-none active:scale-90 transition-all rounded-md"
+              className={cn(
+                "p-2.5 -mr-1.5 lg:hidden focus:outline-none active:scale-90 transition-all rounded-md",
+                isDarkNav
+                  ? "text-rose-200 hover:text-white"
+                  : "text-charcoal hover:text-burgundy"
+              )}
               aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -146,7 +193,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Drawer (Native App Feel) */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -165,6 +212,7 @@ export function Navbar() {
                 <nav className="flex flex-col">
                   {lineaLinks.map((link, idx) => {
                     const isActive = pathname === link.href;
+                    const isDeluxeLink = link.href === "/linea/deluxe";
                     const labels: Record<string, string> = {
                       "/linea/fast": "Modelos listos · Entrega ágil",
                       "/linea/personalizacion": "A tu medida desde 1 pieza",
@@ -182,16 +230,20 @@ export function Navbar() {
                           onClick={() => setMobileMenuOpen(false)}
                           className={cn(
                             "flex items-center justify-between py-3.5 border-b border-beige/60 active:bg-beige-light/40 transition-all px-1.5 -mx-1.5 rounded-sm",
-                            isActive ? "text-burgundy font-semibold" : "text-charcoal active:text-burgundy"
+                            isActive
+                              ? "text-burgundy font-semibold"
+                              : "text-charcoal active:text-burgundy"
                           )}
                         >
                           <div>
-                            <span className="font-serif text-xl sm:text-2xl block">{link.label}</span>
+                            <span className="font-serif text-xl sm:text-2xl block">
+                              {link.label}
+                            </span>
                             <span className="text-[11px] text-taupe font-light block">
                               {labels[link.href]}
                             </span>
                           </div>
-                          <span className="text-xs uppercase tracking-wider text-burgundy font-medium">
+                          <span className="text-xs uppercase tracking-wider font-medium text-burgundy">
                             {isActive ? "Activo" : "Ver →"}
                           </span>
                         </Link>
@@ -219,7 +271,8 @@ export function Navbar() {
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
                           "block p-3 border border-beige/70 bg-beige-light/20 text-xs text-charcoal active:bg-burgundy active:text-ivory uppercase tracking-wider font-medium transition-all text-center",
-                          pathname === link.href && "border-burgundy text-burgundy font-semibold bg-ivory shadow-2xs"
+                          pathname === link.href &&
+                            "border-burgundy text-burgundy font-semibold bg-ivory shadow-2xs"
                         )}
                       >
                         {link.label}
@@ -240,7 +293,7 @@ export function Navbar() {
                 <span>Ver catálogo completo</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
-              
+
               <a
                 href={whatsappHref}
                 target="_blank"

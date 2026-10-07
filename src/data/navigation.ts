@@ -41,7 +41,7 @@ export const PRODUCT_LINES: ProductLine[] = [
     imageDetail: "/images/fast/close-up.png",
     detailLabel: "Costuras reforzadas y ajuste ergonómico",
     badge: "Entrega Ágil",
-    highlights: ["Modelos prediseñados", "Proceso de producción rápido", "El precio más accesible"],
+    highlights: ["Modelos prediseñados listos para entrega", "Proceso de producción rápido", "La alternativa más accesible"],
     cta: "Ver modelos Fast",
   },
   {
@@ -57,7 +57,7 @@ export const PRODUCT_LINES: ProductLine[] = [
     detailLabel: "Bordado de logotipo y tirantes desmontables",
     badge: "Línea Insignia",
     featured: true,
-    highlights: ["Diseño desde cero", "Bolsillos y colores a elección", "Disponible desde 1 pieza"],
+    highlights: ["Diseño desde cero a tu gusto", "Bolsillos y colores a elección", "Confección a medida desde 1 pieza"],
     cta: "Diseñar a medida",
   },
   {
@@ -70,9 +70,9 @@ export const PRODUCT_LINES: ProductLine[] = [
       "Nuestra línea de mayor nivel. Mayor sofisticación, acabados de autor y siluetas distintivas para quienes conciben el mandil como una pieza de arte.",
     imageFull: "/images/deluxe/complete.png",
     imageDetail: "/images/deluxe/close-up.png",
-    detailLabel: "Textil premium y herrajes macizos de autor",
+    detailLabel: "Textil premium, cuero vegetal y herrajes macizos",
     badge: "Edición Exclusiva",
-    highlights: ["Acabados superiores", "Diseño de autor elaborado", "Estética sofisticada"],
+    highlights: ["Confección sastre de autor", "Cuero curtición vegetal y herrajes macizos", "Siluetas y acabados de máxima exclusividad"],
     cta: "Conocer línea Deluxe",
   },
 ];

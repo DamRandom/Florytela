@@ -82,7 +82,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${cormorant.variable} ${inter.variable} h-full`}>
+    <html
+      lang="es"
+      className={`${cormorant.variable} ${inter.variable} h-full`}
+      data-scroll-behavior="smooth"
+    >
       <body className="min-h-full flex flex-col bg-ivory text-charcoal font-body antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>

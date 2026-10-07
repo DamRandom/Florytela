@@ -27,7 +27,7 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
 function TikTokIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.89 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.11V9.41a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.45a8.28 8.28 0 0 0 3.76.92v-2.68z" />
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.89 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.11V9.41a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.45a8.28 8.28 0 0 0 3.76.92v-2.68z" />
     </svg>
   );
 }
@@ -37,13 +37,10 @@ export function Footer() {
 
   return (
     <footer className="bg-ivory border-t border-beige/70 text-charcoal">
-
       {/* Cuerpo principal */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8">
-
         {/* Grid principal: 1 col en móvil → 2 col en tablet → 4 col en desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-y-8 sm:gap-y-10 gap-x-8 lg:gap-x-12">
-
           {/* Col 1 — Marca & Redes */}
           <div className="sm:col-span-2 lg:col-span-4 flex flex-col items-start">
             <Link href="/" className="group flex flex-col items-start focus:outline-none">
@@ -59,7 +56,7 @@ export function Footer() {
               Mandiles de autor con elegancia, calidez y personalización. Confeccionados en Lima, Perú.
             </p>
 
-            {/* Redes sociales — iconos cuadrados elegantes */}
+            {/* Redes sociales */}
             <div className="mt-5 flex items-center gap-2">
               <a
                 href={SITE_CONFIG.instagram}
@@ -94,7 +91,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Col 2 — Nuestras Líneas — oculto en móvil */}
+          {/* Col 2 — Nuestras Líneas */}
           <div className="hidden sm:block lg:col-span-3">
             <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
               Nuestras líneas
@@ -123,7 +120,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3 — Atelier — oculto en móvil */}
+          {/* Col 3 — Atelier */}
           <div className="hidden sm:block lg:col-span-2">
             <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
               Atelier
@@ -143,7 +140,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 4 — Contacto directo — oculto en móvil */}
+          {/* Col 4 — Contacto directo */}
           <div className="hidden sm:block sm:col-span-2 lg:col-span-3">
             <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
               Contacto directo
@@ -164,7 +161,6 @@ export function Footer() {
               {SITE_CONFIG.location} · {SITE_CONFIG.workshopHours}
             </p>
           </div>
-
         </div>
 
         {/* Barra inferior */}
@@ -176,7 +172,6 @@ export function Footer() {
             Lima, Perú
           </p>
         </div>
-
       </div>
     </footer>
   );

@@ -53,41 +53,13 @@ export function ProductGrid({
   return (
     <div className="w-full flex flex-col gap-4 sm:gap-8">
 
-      {/* ── BARRA SUPERIOR: Buscador + Ordenar en la misma fila (móvil) ── */}
+      {/* ── CONTROLES ── */}
       {(showFilters || showSearch) && (
-        <div className="flex flex-col gap-2.5 sm:gap-4">
-
-          {/* Fila 1: Buscador + Selector de orden (siempre visibles juntos) */}
-          <div className="flex items-center gap-2">
-            {showSearch && (
-              <div className="relative flex-1">
-                <Search className="w-3.5 h-3.5 text-taupe absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Buscar modelo, textil..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-ivory border border-beige pl-8 pr-3 py-2.5 text-xs text-charcoal placeholder:text-taupe/70 focus:outline-none focus:border-burgundy/70"
-                />
-              </div>
-            )}
-            <div className="flex items-center gap-1 shrink-0">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="bg-ivory border border-beige px-2 py-2.5 text-[11px] text-charcoal/80 focus:outline-none focus:border-burgundy uppercase tracking-wide cursor-pointer"
-                aria-label="Ordenar productos"
-              >
-                <option value="featured">Destacados</option>
-                <option value="name-asc">A - Z</option>
-                <option value="name-desc">Z - A</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Fila 2: Píldoras de categoría (deslizables) */}
+        <div className="flex flex-col gap-3 sm:gap-4 mb-2">
+          
+          {/* Categorías principales (deslizables) */}
           {showFilters && (
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x pb-0.5 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
@@ -108,18 +80,38 @@ export function ProductGrid({
             </div>
           )}
 
-          {/* Contador sutil + limpiar */}
-          <div className="flex items-center justify-between text-[10px] sm:text-xs text-taupe border-t border-beige/60 pt-2">
-            <span>{filteredProducts.length} de {products.length} piezas</span>
-            {activeCategory !== "all" && (
-              <button
-                onClick={() => setActiveCategory("all")}
-                className="text-burgundy hover:text-burgundy-deep text-[10px] sm:text-xs cursor-pointer underline"
-              >
-                Limpiar filtro
-              </button>
+          {/* Herramientas sutiles: Buscador y Ordenar */}
+          <div className="flex flex-row items-center justify-between gap-3 border-t border-beige/50 pt-2.5">
+            {showSearch && (
+              <div className="relative flex-1 max-w-[140px] sm:max-w-xs">
+                <Search className="w-3.5 h-3.5 text-taupe/60 absolute left-0 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Buscar modelo..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full bg-transparent border-none pl-5 pr-2 py-1 text-[10px] sm:text-xs text-charcoal placeholder:text-taupe/50 focus:outline-none"
+                />
+              </div>
             )}
+            
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="text-[10px] text-taupe/70 hidden sm:inline">
+                {filteredProducts.length} de {products.length}
+              </span>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                className="bg-transparent text-[9px] sm:text-[10px] text-charcoal/70 focus:outline-none uppercase tracking-[0.15em] cursor-pointer"
+                aria-label="Ordenar productos"
+              >
+                <option value="featured">Destacados</option>
+                <option value="name-asc">A - Z</option>
+                <option value="name-desc">Z - A</option>
+              </select>
+            </div>
           </div>
+
         </div>
       )}
 
