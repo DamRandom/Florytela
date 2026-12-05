@@ -11,22 +11,14 @@ import {
   Award,
   Feather,
   Check,
-  ArrowRight,
   ArrowUpRight,
   MessageCircle,
   Wine,
   Flame,
   Scissors,
   ShieldCheck,
-  CheckCircle2,
   Scale,
   Package,
-  Palette,
-  Eye,
-  Layers,
-  Sparkle,
-  Compass,
-  Zap,
 } from "lucide-react";
 import { createWhatsAppLink } from "@/lib/whatsapp";
 
@@ -421,7 +413,6 @@ function HauteAtelierStage() {
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null);
 
   const activeMaterial = DELUXE_MATERIALS[selectedMaterialIndex];
-  const activeHotspot = APRON_HOTSPOTS.find((h) => h.id === activeHotspotId);
 
   return (
     <section className="relative overflow-hidden bg-[#120406] pt-0 pb-0">
@@ -504,7 +495,7 @@ function HauteAtelierStage() {
                   Atelier de Confección
                 </span>
               </div>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-5.5xl font-normal leading-[1.04] tracking-tight text-[#FAF7F5]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.375rem] font-normal leading-[1.04] tracking-tight text-[#FAF7F5]">
                 La obra<br />maestra de{" "}
                 <span className="italic text-[#E58694] font-light drop-shadow-[0_2px_16px_rgba(229,134,148,0.35)]">
                   Adriana Martínez.
@@ -993,7 +984,7 @@ function HauteProfilesSection() {
                 Perfiles de Distinción
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-4.5xl text-charcoal font-normal leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.625rem] text-charcoal font-normal leading-tight">
               Concebido para quienes{" "}
               <span className="italic text-burgundy font-light">lideran su disciplina.</span>
             </h2>
@@ -1234,7 +1225,7 @@ function PackagingExperienceSection() {
                 Ceremonia de Entrega · Unboxing de Colección
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-4.5xl text-[#FAF7F5] font-normal leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.625rem] text-[#FAF7F5] font-normal leading-tight">
               El ritual del desempaque:{" "}
               <span className="italic text-[#E58694] font-light">
                 cada entrega es una obra numerada.
@@ -1438,7 +1429,7 @@ function LuxuryConversionCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-5.5xl text-charcoal font-normal leading-[1.08] mb-5 tracking-tight"
+          className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.375rem] text-charcoal font-normal leading-[1.08] mb-5 tracking-tight"
         >
           ¿Listo para vestir una prenda
           <br />

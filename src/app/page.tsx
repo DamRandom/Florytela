@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Hero } from "@/components/hero/Hero";
 import { LinesSection } from "@/components/sections/LinesSection";
 import { PhilosophySection } from "@/components/sections/PhilosophySection";
@@ -6,6 +7,12 @@ import { ParallaxSection } from "@/components/sections/ParallaxSection";
 import { CustomSection } from "@/components/sections/CustomSection";
 import { FeaturesSection } from "@/components/sections/FeaturesSection";
 import { BusinessSection } from "@/components/sections/BusinessSection";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   return (

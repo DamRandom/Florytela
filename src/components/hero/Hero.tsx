@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { CTAButton } from "../ui/CTAButton";
 
 export function Hero() {
   return (
@@ -81,7 +80,7 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="flex flex-col items-start"
             >
-              <h1 className="font-serif text-4.5xl sm:text-7xl md:text-8xl lg:text-[6.8rem] xl:text-[8rem] font-normal leading-[0.92] tracking-tight text-burgundy">
+              <h1 className="font-serif text-[2.625rem] sm:text-7xl md:text-8xl lg:text-[6.8rem] xl:text-[8rem] font-normal leading-[0.92] tracking-tight text-burgundy">
                 Florytela
               </h1>
 

@@ -16,10 +16,7 @@ import {
   MessageCircle,
   Coffee,
   Utensils,
-  Eye,
-  ShieldCheck,
   Palette,
-  Users,
   ChevronRight,
 } from "lucide-react";
 import { createWhatsAppLink } from "@/lib/whatsapp";
@@ -427,7 +424,7 @@ function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.1 }}
-              className="font-serif text-3xl sm:text-5xl md:text-5.5xl lg:text-6xl font-normal leading-[1.08] tracking-tight text-charcoal mb-6"
+              className="font-serif text-3xl sm:text-5xl md:text-[3.375rem] lg:text-6xl font-normal leading-[1.08] tracking-tight text-charcoal mb-6"
             >
               Tu visión, tus colores,
               <br />
@@ -836,7 +833,7 @@ function PaletteStudioSection() {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2.5xl sm:text-3xl lg:text-4xl text-charcoal font-normal mb-2">
+                  <h3 className="font-serif text-[1.6875rem] sm:text-3xl lg:text-4xl text-charcoal font-normal mb-2">
                     {selectedPalette.name}
                   </h3>
 

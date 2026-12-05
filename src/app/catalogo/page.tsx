@@ -10,6 +10,15 @@ export const metadata: Metadata = {
   title: "Catálogo de Mandiles de Autor",
   description:
     "Explora nuestra colección completa de mandiles de alta confección para gastronomía, baristas, oficios creativos y ediciones especiales.",
+  alternates: {
+    canonical: "/catalogo",
+  },
+  openGraph: {
+    title: "Catálogo de Mandiles de Autor | Florytela by Adriana Martínez",
+    description:
+      "Explora nuestra colección completa de mandiles de alta confección para gastronomía, baristas, oficios creativos y ediciones especiales.",
+    url: "/catalogo",
+  },
 };
 
 export default function CatalogoPage() {

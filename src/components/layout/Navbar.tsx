@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { createWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -68,7 +68,7 @@ export function Navbar() {
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="group flex flex-col items-start focus:outline-none active:scale-98 transition-transform"
+              className="group flex flex-col items-start focus:outline-none active:scale-[0.98] transition-transform"
             >
               <span
                 className={cn(
@@ -212,7 +212,6 @@ export function Navbar() {
                 <nav className="flex flex-col">
                   {lineaLinks.map((link, idx) => {
                     const isActive = pathname === link.href;
-                    const isDeluxeLink = link.href === "/linea/deluxe";
                     const labels: Record<string, string> = {
                       "/linea/fast": "Modelos listos · Entrega ágil",
                       "/linea/personalizacion": "A tu medida desde 1 pieza",

@@ -253,7 +253,7 @@ function FeaturesGrid() {
             <span className="text-[10px] uppercase tracking-[0.28em] text-taupe font-medium block mb-2 sm:mb-3">
               Características
             </span>
-            <h2 className="font-serif text-2.5xl sm:text-4xl text-charcoal font-normal leading-tight">
+            <h2 className="font-serif text-[1.6875rem] sm:text-4xl text-charcoal font-normal leading-tight">
               Todo lo que incluye
               <br />
               <span className="italic text-burgundy">la Línea Fast.</span>

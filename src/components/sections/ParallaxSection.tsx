@@ -63,7 +63,7 @@ export function ParallaxSection() {
         </div>
 
         {/* Grand Editorial Headline */}
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6.5xl font-normal leading-[1.08] text-ivory max-w-4xl tracking-tight">
+        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[4.125rem] font-normal leading-[1.08] text-ivory max-w-4xl tracking-tight">
           Donde la precisión del diseño se encuentra con{" "}
           <span className="italic text-beige font-normal">
             la calidez de lo artesanal.

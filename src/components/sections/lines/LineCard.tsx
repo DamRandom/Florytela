@@ -14,7 +14,6 @@ export function LineCard({ line }: LineCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const isDeluxe = line.id === "deluxe";
   const isPersonalizacion = line.id === "personalizacion";
-  const isFast = line.id === "fast";
 
   // Configuración de jerarquía visual por línea
   const tierConfig = isDeluxe
@@ -255,7 +254,7 @@ export function LineCard({ line }: LineCardProps) {
               className={`font-serif font-medium ${
                 isDeluxe
                   ? "text-2xl sm:text-3xl text-charcoal tracking-tight"
-                  : "text-2xl sm:text-2.5xl text-charcoal"
+                  : "text-2xl sm:text-[1.6875rem] text-charcoal"
               }`}
             >
               {line.name}

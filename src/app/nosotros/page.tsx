@@ -10,6 +10,15 @@ export const metadata: Metadata = {
   title: "Nosotros & Adriana Martínez",
   description:
     "Conoce la historia detrás de Florytela. La visión de Adriana Martínez sobre el diseño de mandiles elegantes, funcionales, duraderos y accesibles.",
+  alternates: {
+    canonical: "/nosotros",
+  },
+  openGraph: {
+    title: "Nosotros & Adriana Martínez | Florytela by Adriana Martínez",
+    description:
+      "Conoce la historia detrás de Florytela. La visión de Adriana Martínez sobre el diseño de mandiles elegantes, funcionales, duraderos y accesibles.",
+    url: "/nosotros",
+  },
 };
 
 export default function NosotrosPage() {

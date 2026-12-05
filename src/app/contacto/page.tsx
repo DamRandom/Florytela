@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { MapPin, Clock, MessageSquare, ShieldCheck, Sparkles } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -11,6 +11,15 @@ export const metadata: Metadata = {
   title: "Contacto & WhatsApp Directo",
   description:
     "Comunícate directamente por WhatsApp con Florytela by Adriana Martínez. Asesoría comercial sobre nuestras líneas Fast, Personalización, Deluxe y atención para negocios.",
+  alternates: {
+    canonical: "/contacto",
+  },
+  openGraph: {
+    title: "Contacto & WhatsApp Directo | Florytela by Adriana Martínez",
+    description:
+      "Comunícate directamente por WhatsApp con Florytela by Adriana Martínez. Asesoría comercial sobre nuestras líneas Fast, Personalización, Deluxe y atención para negocios.",
+    url: "/contacto",
+  },
 };
 
 export default function ContactoPage() {

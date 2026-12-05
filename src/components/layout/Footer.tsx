@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { Phone } from "lucide-react";
@@ -39,12 +37,12 @@ export function Footer() {
     <footer className="bg-ivory border-t border-beige/70 text-charcoal">
       {/* Cuerpo principal */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8">
-        {/* Grid principal: 1 col en móvil → 2 col en tablet → 4 col en desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-y-8 sm:gap-y-10 gap-x-8 lg:gap-x-12">
+        {/* Grid principal: 2 col en móvil/tablet → 12 col en desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-y-8 sm:gap-y-10 gap-x-6 sm:gap-x-8 lg:gap-x-12">
           {/* Col 1 — Marca & Redes */}
-          <div className="sm:col-span-2 lg:col-span-4 flex flex-col items-start">
+          <div className="col-span-2 lg:col-span-4 flex flex-col items-start">
             <Link href="/" className="group flex flex-col items-start focus:outline-none">
-              <span className="font-serif text-3xl sm:text-3.5xl font-medium tracking-tight text-burgundy transition-colors">
+              <span className="font-serif text-3xl sm:text-[2.0625rem] font-medium tracking-tight text-burgundy transition-colors">
                 Florytela
               </span>
               <span className="text-[10px] tracking-[0.28em] uppercase text-taupe font-medium -mt-0.5 group-hover:text-burgundy/75 transition-colors">
@@ -92,7 +90,7 @@ export function Footer() {
           </div>
 
           {/* Col 2 — Nuestras Líneas */}
-          <div className="hidden sm:block lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
               Nuestras líneas
             </h4>
@@ -101,7 +99,7 @@ export function Footer() {
                 <li key={line.id}>
                   <Link
                     href={line.href}
-                    className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-0.5"
+                    className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-1 sm:py-0.5"
                   >
                     <span className="w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
                     <span className="font-light">{line.name}</span>
@@ -111,7 +109,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/catalogo"
-                  className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-0.5"
+                  className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-1 sm:py-0.5"
                 >
                   <span className="w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
                   <span className="font-light">Catálogo completo</span>
@@ -121,7 +119,7 @@ export function Footer() {
           </div>
 
           {/* Col 3 — Atelier */}
-          <div className="hidden sm:block lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
               Atelier
             </h4>
@@ -130,7 +128,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-0.5"
+                    className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-1 sm:py-0.5"
                   >
                     <span className="w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
                     <span className="font-light">{link.label}</span>
@@ -141,7 +139,7 @@ export function Footer() {
           </div>
 
           {/* Col 4 — Contacto directo */}
-          <div className="hidden sm:block sm:col-span-2 lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3 pt-6 sm:pt-0 border-t border-beige/50 sm:border-t-0">
             <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
               Contacto directo
             </h4>

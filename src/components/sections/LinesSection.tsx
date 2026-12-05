@@ -1,9 +1,9 @@
 ﻿"use client";
 
 import React, { useRef, useState } from "react";
-import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PRODUCT_LINES } from "@/data/navigation";
+import { createWhatsAppLink } from "@/lib/whatsapp";
 import { FadeIn } from "../animations/FadeIn";
 import { LineCard } from "./lines/LineCard";
 
@@ -42,7 +42,7 @@ export function LinesSection() {
                   Tres propuestas · Tres estilos
                 </span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-4.5xl xl:text-5xl font-normal leading-[1.12] text-charcoal tracking-tight lg:whitespace-nowrap">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-[2.625rem] xl:text-5xl font-normal leading-[1.12] text-charcoal tracking-tight lg:whitespace-nowrap">
                 Elige el estilo que mejor acompaña{" "}
                 <span className="italic text-burgundy">tu oficio.</span>
               </h2>
@@ -107,12 +107,14 @@ export function LinesSection() {
         <FadeIn delay={0.3} direction="up" distance={12} className="mt-14 text-center">
           <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 py-4 px-6 bg-beige-light/30 border border-beige/70 text-xs text-taupe font-light max-w-2xl mx-auto">
             <span>¿Dudas sobre cuál línea elegir?</span>
-            <Link
-              href="/linea/personalizacion"
+            <a
+              href={createWhatsAppLink({ type: "general" })}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-burgundy font-medium uppercase tracking-wider underline hover:text-burgundy-deep transition-colors"
             >
               Conversa con nosotros por WhatsApp
-            </Link>
+            </a>
           </div>
         </FadeIn>
 

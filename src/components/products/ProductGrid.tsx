@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Product } from "@/lib/products";
 import { ProductCard } from "./ProductCard";
 import { CATEGORIES } from "@/lib/constants";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ProductGridProps {
@@ -115,11 +115,11 @@ export function ProductGrid({
         </div>
       )}
 
-      {/* Grid — 3 columnas en móvil, 4 en desktop */}
+      {/* Grid — 2 columnas en móvil/tablet, 3-4 en desktop */}
       {filteredProducts.length > 0 ? (
         <motion.div
           layout
-          className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-6 lg:gap-8"
+          className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8"
         >
           <AnimatePresence>
             {filteredProducts.map((product, idx) => (

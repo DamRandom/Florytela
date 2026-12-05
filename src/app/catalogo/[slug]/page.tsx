@@ -35,9 +35,13 @@ export async function generateMetadata({
   return {
     title: `${product.name} — Mandil de Autor`,
     description: product.shortDescription,
+    alternates: {
+      canonical: `/catalogo/${product.slug}`,
+    },
     openGraph: {
       title: `${product.name} | Florytela by Adriana Martínez`,
       description: product.shortDescription,
+      url: `/catalogo/${product.slug}`,
       images: [
         {
           url: product.images[0],

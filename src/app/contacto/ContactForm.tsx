@@ -92,10 +92,14 @@ export function ContactForm() {
       {/* Nombre y Teléfono en una sola fila */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="block text-[10px] uppercase tracking-wider text-charcoal font-medium mb-1">
+          <label
+            htmlFor="contact-name"
+            className="block text-[10px] uppercase tracking-wider text-charcoal font-medium mb-1"
+          >
             Tu nombre *
           </label>
           <input
+            id="contact-name"
             type="text"
             required
             placeholder="Ej. Mateo Paredes"
@@ -106,10 +110,14 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label className="block text-[10px] uppercase tracking-wider text-charcoal font-medium mb-1">
+          <label
+            htmlFor="contact-phone"
+            className="block text-[10px] uppercase tracking-wider text-charcoal font-medium mb-1"
+          >
             WhatsApp / Teléfono *
           </label>
           <input
+            id="contact-phone"
             type="tel"
             required
             placeholder="+51 987 654 321"
@@ -122,10 +130,14 @@ export function ContactForm() {
 
       {/* Línea de Interés */}
       <div>
-        <label className="block text-[10px] uppercase tracking-wider text-charcoal font-medium mb-1">
+        <label
+          htmlFor="contact-inquiry"
+          className="block text-[10px] uppercase tracking-wider text-charcoal font-medium mb-1"
+        >
           Línea de Interés *
         </label>
         <select
+          id="contact-inquiry"
           value={formData.inquiryType}
           onChange={(e) =>
             setFormData({ ...formData, inquiryType: e.target.value })
@@ -142,10 +154,14 @@ export function ContactForm() {
 
       {/* Mensaje */}
       <div>
-        <label className="block text-[10px] uppercase tracking-wider text-charcoal font-medium mb-1">
+        <label
+          htmlFor="contact-message"
+          className="block text-[10px] uppercase tracking-wider text-charcoal font-medium mb-1"
+        >
           Detalles o requerimientos (opcional)
         </label>
         <textarea
+          id="contact-message"
           rows={3}
           placeholder="Colores, cantidad, bordado de logo o modelo que te interesa..."
           value={formData.message}
