@@ -35,7 +35,7 @@ const defaultWhatsAppUrl = createWhatsAppLink({
 function getPaletteWhatsAppUrl(paletteName: string) {
   return createWhatsAppLink({
     type: "custom",
-    customNotes: `Hola Adriana 👋 Me encantó la combinación "${paletteName}" de la Línea Personalización. Quisiera cotizar un mandil con esta combinación y asesoría para mi oficio.`,
+    customNotes: `Hola Adriana 👋 Me encantó la combinación "${paletteName}" de la Línea Personalización. Quisiera recibir más información y asesoría para mi oficio.`,
   });
 }
 
@@ -902,7 +902,7 @@ function PaletteStudioSection() {
                       className="inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-deep text-ivory px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 shadow-xs active:scale-[0.98] text-center"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>Cotizar combinación {selectedPalette.name}</span>
+                      <span>Consultar combinación {selectedPalette.name}</span>
                     </a>
 
                     <span className="text-xs text-taupe font-light text-center sm:text-left">

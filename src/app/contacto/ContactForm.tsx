@@ -21,27 +21,31 @@ export function ContactForm() {
       personalizacion: "Línea Personalización (A medida)",
       fast: "Línea Fast (Entrega ágil)",
       deluxe: "Línea Deluxe (Alta gama de autor)",
-      b2b: "Cotización para equipo / negocio",
+      b2b: "Consulta para equipos / negocios",
       otro: "Consulta general",
     };
 
     text += `Me interesa: *${typeLabels[formData.inquiryType] || formData.inquiryType}*.\n`;
 
-    if (formData.message) {
-      text += `Detalles:\n"${formData.message}"\n`;
+    if (formData.phone) {
+      text += `Teléfono de contacto: ${formData.phone}\n`;
     }
 
-    text += `\n¿Podemos coordinar los detalles por aquí?`;
+    if (formData.message) {
+      text += `Mensaje:\n"${formData.message}"\n`;
+    }
+
+    text += `\n¿Podríamos conversar por aquí?`;
     return text;
   };
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const link = createWhatsAppLink({
-      type: "custom",
+      type: "general",
       customNotes: buildWhatsAppMessage(),
     });
-    window.open(link, "_blank");
+    window.open(link, "_blank", "noopener,noreferrer");
     setSubmitted(true);
   };
 
@@ -131,7 +135,7 @@ export function ContactForm() {
           <option value="personalizacion">Línea Personalización (A medida)</option>
           <option value="fast">Línea Fast (Entrega ágil)</option>
           <option value="deluxe">Línea Deluxe (Alta gama de autor)</option>
-          <option value="b2b">Pedidos por mayor para equipos / marcas</option>
+          <option value="b2b">Equipos y negocios</option>
           <option value="otro">Consulta general</option>
         </select>
       </div>

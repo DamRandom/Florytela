@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  Sparkles,
   ShieldCheck,
   Truck,
   Scissors,
@@ -27,9 +26,6 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       ? product.colors[0].name
       : "Color Principal"
   );
-  const [quantity, setQuantity] = useState(1);
-  const [withEmbroidery, setWithEmbroidery] = useState(false);
-  const [embroideryText, setEmbroideryText] = useState("");
   const [activeTab, setActiveTab] = useState<TabType>("materials");
 
   return (
@@ -130,104 +126,20 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             </div>
           )}
 
-          {/* Personalization Options */}
-          {product.customizable && (
-            <div className="mt-8 p-5 bg-cream/50 border border-beige/90">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="embroidery-toggle"
-                  className="flex items-center gap-2 cursor-pointer"
-                >
-                  <input
-                    type="checkbox"
-                    id="embroidery-toggle"
-                    checked={withEmbroidery}
-                    onChange={(e) => setWithEmbroidery(e.target.checked)}
-                    className="w-4 h-4 accent-burgundy cursor-pointer"
-                  />
-                  <span className="text-xs uppercase tracking-wider font-medium text-charcoal">
-                    Agregar Bordado Personalizado de Nombre o Logotipo
-                  </span>
-                </label>
-                <Sparkles className="w-3.5 h-3.5 text-gold" />
-              </div>
-
-              {withEmbroidery && (
-                <div className="mt-4 pt-3 border-t border-beige/70">
-                  <label className="block text-[11px] uppercase tracking-wider text-taupe mb-1">
-                    Iniciales, Nombre o Texto a bordar:
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ej. A. Martínez / CHEF DANIEL"
-                    value={embroideryText}
-                    onChange={(e) => setEmbroideryText(e.target.value)}
-                    className="w-full bg-ivory border border-beige px-3 py-2 text-xs text-charcoal placeholder:text-taupe focus:outline-none focus:border-burgundy"
-                    maxLength={35}
-                  />
-                  <p className="text-[10px] text-taupe mt-1">
-                    Coordinaremos tipografía y color de hilo directamente por WhatsApp tras tu solicitud.
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Quantity Selector & Order CTA */}
-          <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
-            {/* Quantity */}
-            <div className="flex items-center justify-between sm:justify-start border border-beige bg-ivory w-full sm:w-fit px-2 sm:px-0">
-              <span className="text-[10px] uppercase tracking-wider text-taupe sm:hidden font-medium pl-2">
-                Cantidad:
-              </span>
-              <div className="flex items-center">
-                <button
-                  type="button"
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-4 py-3 text-charcoal hover:text-burgundy transition-colors text-base active:bg-beige-light/50"
-                  aria-label="Disminuir cantidad"
-                >
-                  -
-                </button>
-                <span className="px-3 py-3 text-xs font-mono font-medium text-charcoal min-w-9 text-center">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="px-4 py-3 text-charcoal hover:text-burgundy transition-colors text-base active:bg-beige-light/50"
-                  aria-label="Aumentar cantidad"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-
-            {/* Direct WhatsApp Ordering */}
-            <div className="flex-1">
-              <WhatsAppButton
-                type="product"
-                productName={product.name}
-                productSlug={product.slug}
-                selectedColor={selectedColor}
-                quantity={quantity}
-                customNotes={
-                  withEmbroidery
-                    ? `Deseo bordado: "${embroideryText || 'A convenir'}"`
-                    : undefined
-                }
-                variant="primary"
-                size="lg"
-                className="w-full justify-center active:scale-[0.98]"
-              >
-                Solicitar por WhatsApp
-              </WhatsAppButton>
-            </div>
+          {/* Direct WhatsApp Contact CTA */}
+          <div className="mt-8">
+            <WhatsAppButton
+              type="product"
+              productName={product.name}
+              productSlug={product.slug}
+              selectedColor={selectedColor}
+              variant="primary"
+              size="lg"
+              className="w-full justify-center active:scale-[0.98]"
+            >
+              Consultar por WhatsApp
+            </WhatsAppButton>
           </div>
-
-          <p className="text-[11px] text-taupe mt-2.5 text-center sm:text-left">
-            * Confeccionamos bajo pedido o enviamos piezas en stock en 24-48 hrs.
-          </p>
 
           {/* Technical Tabs */}
           <div className="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-beige">

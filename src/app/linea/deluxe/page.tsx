@@ -35,7 +35,7 @@ import { createWhatsAppLink } from "@/lib/whatsapp";
 const defaultVipWhatsAppUrl = createWhatsAppLink({
   type: "custom",
   customNotes:
-    "Hola Adriana 👋 Quisiera consultar sobre la Línea Deluxe de Florytela. Deseo cotizar una pieza de alta costura con lino belga, cuero vegetal y fornituras nobles de autor.",
+    "Hola Adriana 👋 Quisiera consultar sobre la Línea Deluxe de Florytela y recibir asesoría sobre sus piezas de alta costura.",
 });
 
 function getMaterialWhatsAppUrl(materialTitle: string) {
@@ -582,7 +582,7 @@ function HauteAtelierStage() {
             >
               <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
               <Crown className="w-3.5 h-3.5 shrink-0 text-rose-200" />
-              <span>Cotizar mi pieza Deluxe</span>
+              <span>Consultar sobre la Línea Deluxe</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </motion.a>
 
@@ -793,7 +793,7 @@ function HauteAtelierStage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 bg-transparent hover:bg-[#550B14]/40 text-rose-200 border border-[#550B14]/80 hover:border-rose-300/80 px-3 py-2.5 text-[10px] uppercase tracking-[0.14em] font-bold transition-all text-center mt-2 shadow-xs cursor-pointer"
                       >
-                        <span>Cotizar con esta materia</span>
+                        <span>Consultar sobre este material</span>
                         <ArrowUpRight className="w-3 h-3" />
                       </motion.a>
                     </motion.div>
@@ -1185,7 +1185,7 @@ function HauteProfilesSection() {
                   >
                     <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
                     <Crown className="w-3.5 h-3.5 shrink-0 text-rose-200" />
-                    <span>Cotizar este perfil por WhatsApp</span>
+                    <span>Consultar este perfil por WhatsApp</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </motion.a>
                   <div className="flex flex-col items-center sm:items-end text-[10px] text-burgundy/80 font-medium">

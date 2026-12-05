@@ -58,7 +58,7 @@ export function WhatsAppFloat() {
                   Florytela · Atelier
                 </p>
                 <p className="text-charcoal/75 mt-0.5 leading-relaxed text-[11px] sm:text-xs">
-                  ¿Deseas personalizar tu mandil o cotizar? Conversa directamente con nosotros.
+                  ¿Tienes dudas sobre nuestros mandiles o líneas? Conversa directamente con nosotros.
                 </p>
               </div>
             </div>

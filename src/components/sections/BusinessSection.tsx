@@ -88,7 +88,7 @@ export function BusinessSection() {
                 size="md"
                 icon={<ArrowRight className="w-4 h-4" />}
               >
-                Cotizar pedido por mayor
+                Consultar para negocios
               </CTAButton>
             </FadeIn>
 

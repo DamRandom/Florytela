@@ -8,9 +8,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { createWhatsAppLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Contacto & Pedidos por WhatsApp",
+  title: "Contacto & WhatsApp Directo",
   description:
-    "Comunícate directamente por WhatsApp con Florytela by Adriana Martínez. Asesoría para pedidos individuales, personalización y pedidos para negocios.",
+    "Comunícate directamente por WhatsApp con Florytela by Adriana Martínez. Asesoría comercial sobre nuestras líneas Fast, Personalización, Deluxe y atención para negocios.",
 };
 
 export default function ContactoPage() {
@@ -55,7 +55,7 @@ export default function ContactoPage() {
                 WhatsApp con Adriana Martínez
               </h3>
               <p className="text-xs text-charcoal/70 mt-1.5 font-light leading-relaxed">
-                Resuelve dudas de modelos, colores, bordados y cotizaciones sin intermediarios.
+                Resuelve dudas sobre modelos, colores, bordados y asesoría comercial sin intermediarios.
               </p>
 
               <div className="mt-5">
