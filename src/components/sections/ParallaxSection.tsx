@@ -3,7 +3,6 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { Sparkles } from "lucide-react";
 
 export function ParallaxSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,61 +52,61 @@ export function ParallaxSection() {
       </motion.div>
 
       {/* Foreground */}
-      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20 text-center flex flex-col items-center">
-        {/* Minimalist Top Tag */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 border border-ivory/20 bg-charcoal/40 mb-8">
-          <Sparkles className="w-3.5 h-3.5 text-beige" />
-          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.3em] font-medium text-beige">
+      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-20 text-center flex flex-col items-center">
+        {/* Eyebrow limpio sin iconos ni emojis */}
+        <div className="inline-flex items-center gap-3 mb-5">
+          <span className="h-px w-6 bg-beige/50" />
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] font-medium text-beige">
             Confección de Autor · Lima, Perú
           </span>
+          <span className="h-px w-6 bg-beige/50" />
         </div>
 
-        {/* Grand Editorial Headline */}
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[4.125rem] font-normal leading-[1.08] text-ivory max-w-4xl tracking-tight">
-          Donde la precisión del diseño se encuentra con{" "}
-          <span className="italic text-beige font-normal">
-            la calidez de lo artesanal.
-          </span>
+        {/* Titular principal corto y proporcionado */}
+        <h2 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal leading-tight text-ivory tracking-tight">
+          Diseño y oficio
         </h2>
 
-        {/* Refined Subtitle */}
-        <p className="mt-6 sm:mt-8 text-sm sm:text-base md:text-lg text-ivory/80 font-light leading-relaxed max-w-2xl">
+        {/* Declaración editorial (subtítulo refinado en cursiva) */}
+        <p className="mt-4 font-serif italic text-lg sm:text-xl md:text-2xl text-beige/95 font-normal leading-snug max-w-2xl">
+          Donde la precisión del diseño se encuentra con la calidez de lo artesanal.
+        </p>
+
+        {/* Descripción breve */}
+        <p className="mt-4 text-xs sm:text-sm md:text-base text-ivory/75 font-light leading-relaxed max-w-xl">
           Cada mandil Florytela es una pieza concebida con textiles
           seleccionados para acompañar tu oficio diario con elegancia, confort y
           durabilidad impecable.
         </p>
 
-        {/* Características destacadas */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-10 sm:mt-12 w-full max-w-3xl">
+        {/* Características destacadas en banda estructurada */}
+        <div className="mt-10 sm:mt-12 pt-8 border-t border-ivory/15 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-ivory/15 w-full max-w-3xl">
           {/* Desde 1 Pieza */}
-          <div className="p-5 sm:p-6 flex flex-col items-center text-center">
-            <h4 className="font-serif text-lg sm:text-xl text-ivory font-medium drop-shadow-md">
+          <div className="py-4 sm:py-0 sm:px-6 flex flex-col items-center text-center">
+            <h4 className="font-serif text-lg sm:text-xl text-ivory font-medium">
               Desde 1 Pieza
             </h4>
-            <span className="w-8 h-px bg-ivory/40 my-3" />
-            <p className="text-xs sm:text-sm text-ivory/70 font-light leading-relaxed drop-shadow-sm">
+            <p className="mt-1.5 text-xs sm:text-sm text-ivory/70 font-light leading-relaxed">
               Personalización total sin mínimos
             </p>
           </div>
 
           {/* Ripstop & Algodón */}
-          <div className="p-5 sm:p-6 flex flex-col items-center text-center">
-            <h4 className="font-serif text-lg sm:text-xl text-ivory font-medium drop-shadow-md">
+          <div className="py-4 sm:py-0 sm:px-6 flex flex-col items-center text-center">
+            <h4 className="font-serif text-lg sm:text-xl text-ivory font-medium">
               Ripstop & Algodón
             </h4>
-            <span className="w-8 h-px bg-ivory/40 my-3" />
-            <p className="text-xs sm:text-sm text-ivory/70 font-light leading-relaxed drop-shadow-sm">
+            <p className="mt-1.5 text-xs sm:text-sm text-ivory/70 font-light leading-relaxed">
               Materiales nobles de alto rendimiento
             </p>
           </div>
 
           {/* Envíos */}
-          <div className="p-5 sm:p-6 flex flex-col items-center text-center">
-            <h4 className="font-serif text-lg sm:text-xl text-ivory font-medium drop-shadow-md">
+          <div className="py-4 sm:py-0 sm:px-6 flex flex-col items-center text-center">
+            <h4 className="font-serif text-lg sm:text-xl text-ivory font-medium">
               Envíos a todo el Perú
             </h4>
-            <span className="w-8 h-px bg-ivory/40 my-3" />
-            <p className="text-xs sm:text-sm text-ivory/70 font-light leading-relaxed drop-shadow-sm">
+            <p className="mt-1.5 text-xs sm:text-sm text-ivory/70 font-light leading-relaxed">
               Lima Metropolitana y provincias
             </p>
           </div>

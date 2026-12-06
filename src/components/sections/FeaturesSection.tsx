@@ -41,10 +41,7 @@ export function FeaturesSection() {
           />
 
           {/* Flechas de navegación para móvil */}
-          <div className="flex items-center justify-between sm:justify-end gap-3 lg:hidden pt-2 border-t border-beige/60 sm:border-t-0 sm:pt-0">
-            <span className="text-[11px] uppercase tracking-wider text-taupe font-medium">
-              {activeIndex + 1} de {PILLARS.length}
-            </span>
+          <div className="flex items-center justify-end gap-3 lg:hidden pt-2 border-t border-beige/60 sm:border-t-0 sm:pt-0">
             <div className="flex items-center gap-1.5">
               <button
                 onClick={prevSlide}
@@ -83,15 +80,10 @@ export function FeaturesSection() {
               >
                 <article className="group h-full p-6 sm:p-7 bg-ivory border border-beige/80 hover:border-burgundy/60 transition-all duration-300 shadow-xs flex flex-col justify-between">
                   <div>
-                    {/* Detalle editorial & Número */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-2">
-                        <span className="w-5 h-px bg-burgundy group-hover:w-8 transition-all duration-500" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-burgundy" />
-                      </div>
-                      <span className="font-serif text-sm text-taupe/60 font-medium">
-                        0{idx + 1}
-                      </span>
+                    {/* Detalle editorial */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <span className="w-5 h-px bg-burgundy group-hover:w-8 transition-all duration-500" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-burgundy" />
                     </div>
 
                     {/* Título */}

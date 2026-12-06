@@ -52,6 +52,8 @@ export const COLOR_PALETTES: ColorPalette[] = [
 
     bottomNote:
       "Mandil de estética profesional · Burgundy & cream · Construcción textil · Bolsillos funcionales · Herrajes metálicos",
+    vibe: "Cálido, refinado y de autor",
+    recommendedTrades: ["Baristas de especialidad", "Sommeliers", "Cafés de autor"],
   },
   {
     id: "2",
@@ -88,6 +90,8 @@ export const COLOR_PALETTES: ColorPalette[] = [
       "Construcción completamente textil, con cuerpo, tirantes y bolsillos confeccionados en tejido resistente. Incorpora herrajes metálicos en los puntos de ajuste y sujeción para aportar durabilidad y un acabado contemporáneo.",
     bottomNote:
       "Mandil de estética profesional · Verde oliva & crema · Construcción textil · Bolsillos funcionales · Herrajes metálicos",
+    vibe: "Natural, artesanal y fresco",
+    recommendedTrades: ["Cafeterías botánicas", "Panaderías artesanales", "Floristas"],
   },
   {
     id: "3",
@@ -141,6 +145,8 @@ export const COLOR_PALETTES: ColorPalette[] = [
 
     bottomNote:
       "Mandil de estética profesional · Chocolate & negro · Construcción textil · Bolsillos funcionales · Herrajes metálicos",
+    vibe: "Sobrio, contundente y técnico",
+    recommendedTrades: ["Parrillas gourmet", "Tostadurías", "Brasseries"],
   },
   {
     id: "4",
@@ -194,5 +200,81 @@ export const COLOR_PALETTES: ColorPalette[] = [
 
     bottomNote:
       "Mandil de estética profesional · Azul marino & gris · Construcción textil · Bolsillos funcionales · Herrajes metálicos",
+    vibe: "Moderno, urbano y estructurado",
+    recommendedTrades: ["Barberos y estilistas", "Mixología de autor", "Brigadas modernas"],
   },
+];
+
+export const EXTRA_WORKSHOP_PALETTES: ColorPalette[] = [
+  {
+    id: "5",
+    name: "Chocolate & Crema",
+    magazineTitle: "CHOCOLATE · CREMA",
+    philosophyQuote: "CACAO TOSTADO · TRADICIÓN PASTELERA · CALIDEZ VISUAL",
+    primaryColor: "#4A2418",
+    secondaryColor: "#CBB194",
+    backgroundColor: "#2C1811",
+    backgroundSecondaryColor: "#3F2318",
+    backgroundAccentColor: "#7A4C36",
+    backgroundLightColor: "#E8D8C6",
+    backgroundPedestalColor: "#B79B80",
+    backgroundLineColor: "#8C6D58",
+    modelApronImage: "/images/custom/Chocklate Cream.png",
+    swatches: [
+      {
+        name: "Chocolate Intenso",
+        hex: "#4A2418",
+        role: "Cuerpo y pechera",
+      },
+      {
+        name: "Crema Lino",
+        hex: "#CBB194",
+        role: "Paneles y bolsillos",
+      },
+    ],
+    harmonyDescription:
+      "Evoca los tonos cálidos del cacao puro y la masa horneada. Un contraste equilibrado que disimula el desgaste diario sin perder elegancia ni presencia en barra o cocina.",
+    textileSpecs:
+      "Construcción completamente textil en tejido resistente de alta densidad, con bolsillos funcionales y herrajes metálicos en los puntos de ajuste.",
+    vibe: "Gourmet, noble y acogedor",
+    recommendedTrades: ["Pasteleros y reposteros", "Chocolaterías", "Bartenders clásicos"],
+  },
+  {
+    id: "6",
+    name: "Terracota & Beige",
+    magazineTitle: "TERRACOTA · BEIGE",
+    philosophyQuote: "TIERRA VIVA · CALIDEZ MEDITERRÁNEA · ESPÍRITU DE TALLER",
+    primaryColor: "#A85338",
+    secondaryColor: "#D4BA9E",
+    backgroundColor: "#4A2317",
+    backgroundSecondaryColor: "#633020",
+    backgroundAccentColor: "#C07154",
+    backgroundLightColor: "#EFE0CF",
+    backgroundPedestalColor: "#C5A88C",
+    backgroundLineColor: "#9D735D",
+    modelApronImage: "/images/custom/Terracotta Beige.png",
+    swatches: [
+      {
+        name: "Terracota Arcilla",
+        hex: "#A85338",
+        role: "Cuerpo y pechera",
+      },
+      {
+        name: "Beige Arena",
+        hex: "#D4BA9E",
+        role: "Paneles y bolsillos",
+      },
+    ],
+    harmonyDescription:
+      "Pigmentos terrosos que celebran el trabajo manual con materiales vivos. Aporta una presencia cálida, luminosa y artesanal que conecta de inmediato con el espacio.",
+    textileSpecs:
+      "Construcción completamente textil con cuerpo, tirantes y bolsillos en tejido resistente, acompañada de herrajes metálicos duraderos.",
+    vibe: "Orgánico, expresivo y artesano",
+    recommendedTrades: ["Ceramistas y escultores", "Cocina de autor", "Bistrós rústicos"],
+  },
+];
+
+export const PERSONALIZACION_PALETTES: ColorPalette[] = [
+  ...COLOR_PALETTES,
+  ...EXTRA_WORKSHOP_PALETTES,
 ];

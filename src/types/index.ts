@@ -81,6 +81,8 @@ export interface ColorPalette {
   whyChooseDescription?: string;
   textileSpecs?: string;
   bottomNote?: string;
+  vibe?: string;
+  recommendedTrades?: string[];
 
   // ─────────────────────────────────────────
   // Paleta cromática

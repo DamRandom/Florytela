@@ -20,6 +20,7 @@ import {
   Scale,
   Package,
 } from "lucide-react";
+import { AtelierPattern } from "@/components/ui/AtelierPattern";
 import { createWhatsAppLink } from "@/lib/whatsapp";
 
 /* ─── WHATSAPP HELPERS ─── */
@@ -966,6 +967,7 @@ function HauteProfilesSection() {
 
   return (
     <section className="py-20 sm:py-28 bg-[#F5EFEA] border-b border-[#550B14]/15 text-charcoal relative overflow-hidden">
+      <AtelierPattern variant="arc-top-right" intensity="whisper" />
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 opacity-[0.025] bg-[radial-gradient(#550B14_1px,transparent_1px)] bg-[size:28px_28px]" />
         <motion.div

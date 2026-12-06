@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Zap, Package, Layers, Clock, Palette, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { AtelierPattern } from "@/components/ui/AtelierPattern";
 import { createWhatsAppLink } from "@/lib/whatsapp";
 
 const whatsappUrl = createWhatsAppLink({
@@ -13,37 +14,31 @@ const whatsappUrl = createWhatsAppLink({
 
 const features = [
   {
-    icon: Package,
     title: "Modelos prediseñados",
     description:
       "Diseños ya probados y optimizados en jornadas reales. Sin necesidad de diseñar desde cero ni pasar por largos periodos de prueba.",
   },
   {
-    icon: Palette,
     title: "Color a tu elección",
     description:
       "Dinos el tono o combinación que necesitas. Confeccionamos tu pedido en el color que prefieras para tu negocio o proyecto.",
   },
   {
-    icon: Layers,
     title: "Bolsillos funcionales",
     description:
       "Configuración de bolsillos estudiada para el trabajo real: acceso rápido, distribución ergonómica y máxima practicidad.",
   },
   {
-    icon: Clock,
     title: "Proceso ágil",
     description:
       "Sin rondas complejas de diseño. Eliges el modelo, defines el color, coordinamos y confeccionamos tu mandil en menor tiempo.",
   },
   {
-    icon: Zap,
     title: "Accesible y sin mínimos",
     description:
       "La opción más directa y accesible de Florytela. Puedes solicitar desde una sola pieza con la misma calidad de confección.",
   },
   {
-    icon: ShieldCheck,
     title: "Materiales de confianza",
     description:
       "Confeccionados en Ripstop técnico y algodón preencogido de alta resistencia con costuras industriales reforzadas.",
@@ -52,17 +47,14 @@ const features = [
 
 const steps = [
   {
-    num: "01",
     title: "Elige tu modelo y color",
     desc: "Selecciona el modelo de la línea Fast y cuéntanos qué color o combinación deseas.",
   },
   {
-    num: "02",
     title: "Coordinamos por WhatsApp",
     desc: "Escríbenos tu talla, cantidad y detalles. Adriana te confirma tiempos de entrega y despacho.",
   },
   {
-    num: "03",
     title: "Recibe tu mandil",
     desc: "Tu mandil llega listo a Lima Metropolitana o provincias en el menor tiempo posible.",
   },
@@ -253,10 +245,8 @@ function FeaturesGrid() {
             <span className="text-[10px] uppercase tracking-[0.28em] text-taupe font-medium block mb-2 sm:mb-3">
               Características
             </span>
-            <h2 className="font-serif text-[1.6875rem] sm:text-4xl text-charcoal font-normal leading-tight">
-              Todo lo que incluye
-              <br />
-              <span className="italic text-burgundy">la Línea Fast.</span>
+            <h2 className="font-serif text-[1.6875rem] sm:text-4xl text-charcoal font-normal leading-tight lg:whitespace-nowrap">
+              Todo lo que incluye <span className="italic text-burgundy">la Línea Fast.</span>
             </h2>
           </div>
 
@@ -294,31 +284,26 @@ function FeaturesGrid() {
           onScroll={handleScroll}
           className="flex lg:grid lg:grid-cols-3 gap-3 sm:gap-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth pb-3 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar lg:border lg:border-beige lg:divide-x lg:divide-y lg:divide-beige"
         >
-          {features.map((f, idx) => {
-            const Icon = f.icon;
-            return (
-              <div
-                key={idx}
-                className="w-[82vw] sm:w-auto shrink-0 lg:shrink snap-center"
+          {features.map((f, idx) => (
+            <div
+              key={idx}
+              className="w-[82vw] sm:w-auto shrink-0 lg:shrink snap-center"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="p-6 sm:p-8 bg-ivory border border-beige lg:border-0 group hover:bg-beige-light/40 transition-colors duration-300 h-full"
               >
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  className="p-6 sm:p-8 bg-ivory border border-beige lg:border-0 group hover:bg-beige-light/40 transition-colors duration-300 h-full"
-                >
-                  <div className="w-8 h-8 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5 text-burgundy opacity-80" strokeWidth={1.5} />
-                  </div>
-                  <h3 className="font-serif text-base sm:text-lg text-charcoal font-medium mb-2 group-hover:text-burgundy transition-colors duration-300">
-                    {f.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-charcoal/60 leading-relaxed font-light">{f.description}</p>
-                </motion.div>
-              </div>
-            );
-          })}
+                <span className="block w-6 h-px bg-burgundy/70 group-hover:w-10 transition-all duration-300 mb-5" />
+                <h3 className="font-serif text-base sm:text-lg text-charcoal font-medium mb-2 group-hover:text-burgundy transition-colors duration-300">
+                  {f.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-charcoal/60 leading-relaxed font-light">{f.description}</p>
+              </motion.div>
+            </div>
+          ))}
         </div>
 
         {/* Dots indicadores — solo móvil */}
@@ -340,8 +325,9 @@ function FeaturesGrid() {
 
 function ProcessSection() {
   return (
-    <section className="py-20 sm:py-28 bg-beige-light/25 border-b border-beige">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden py-20 sm:py-28 bg-beige-light/25 border-b border-beige">
+      <AtelierPattern variant="arc-bottom-left" intensity="whisper" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <span className="text-[10px] uppercase tracking-[0.28em] text-taupe font-medium block mb-3">
             Cómo funciona
@@ -362,9 +348,7 @@ function ProcessSection() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className="p-8 sm:p-10 flex flex-col items-start bg-ivory"
             >
-              <span className="font-serif text-5xl text-beige font-normal leading-none mb-6 select-none">
-                {s.num}
-              </span>
+              <span className="block w-8 h-px bg-burgundy/60 mb-5" />
               <h3 className="font-serif text-xl text-charcoal font-medium mb-2">{s.title}</h3>
               <p className="text-sm text-charcoal/60 font-light leading-relaxed">{s.desc}</p>
             </motion.div>
@@ -453,8 +437,9 @@ function FastVsCustomSection() {
 
 function CTASection() {
   return (
-    <section className="py-20 sm:py-28 bg-ivory border-t border-beige">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+    <section className="relative overflow-hidden py-20 sm:py-28 bg-ivory border-t border-beige">
+      <AtelierPattern variant="minimal-ring" intensity="subtle" />
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -464,10 +449,8 @@ function CTASection() {
           <span className="text-[10px] uppercase tracking-[0.28em] text-taupe font-medium block mb-4">
             Atelier Florytela · Lima, Perú
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-charcoal font-normal leading-tight mb-4">
-            ¿Listo para tu
-            <br />
-            <span className="italic text-burgundy">mandil Fast?</span>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-charcoal font-normal leading-tight mb-4 sm:whitespace-nowrap">
+            ¿Listo para tu <span className="italic text-burgundy">mandil Fast?</span>
           </h2>
           <p className="text-sm sm:text-base text-charcoal/60 font-light leading-relaxed mb-10 max-w-md mx-auto">
             Escríbenos por WhatsApp y coordinamos tu pedido al instante. Dinos qué color y modelo buscas.
