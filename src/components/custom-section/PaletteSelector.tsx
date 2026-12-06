@@ -18,7 +18,7 @@ export function PaletteSelector({
     <div
       role="tablist"
       aria-label="Paletas de colores"
-      className="absolute right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-end gap-2"
+      className="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1 p-1.5 sm:p-2 rounded-2xl bg-[#F8F5F0]/72 backdrop-blur-[20px] backdrop-saturate-150 border border-white/55 shadow-[0_10px_30px_rgba(24,14,16,0.18),inset_0_1px_0_rgba(255,255,255,0.65)]"
     >
       {palettes.map((palette, index) => {
         const isSelected = activeIndex === index;
@@ -31,20 +31,23 @@ export function PaletteSelector({
             aria-label={`Seleccionar paleta ${palette.name}`}
             title={palette.name}
             onClick={() => onChange(index)}
-            className={`group flex items-center justify-start gap-1 border-y border-l transition-all duration-300 cursor-pointer rounded-l-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/90 focus-visible:ring-offset-1 focus-visible:ring-offset-charcoal/40 ${
+            className={`group relative flex items-center justify-center rounded-xl p-1.5 sm:p-2 transition-all duration-250 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/70 ${
               isSelected
-                ? "w-14 sm:w-16 pl-2.5 pr-2 py-2 bg-white/56 border-white/75 backdrop-blur-lg backdrop-saturate-150 ring-1 ring-inset ring-white/40 shadow-[0_6px_22px_rgba(18,10,12,0.24)]"
-                : "w-11 sm:w-12 hover:w-13 pl-2 pr-1.5 py-1.5 bg-white/38 hover:bg-white/50 border-white/40 hover:border-white/60 backdrop-blur-md backdrop-saturate-150 shadow-[0_4px_16px_rgba(18,10,12,0.18)]"
+                ? "bg-white/65 ring-1 ring-burgundy/40 shadow-[0_2px_8px_rgba(85,11,20,0.1)] opacity-100"
+                : "bg-transparent opacity-80 hover:opacity-100 hover:bg-white/40"
             }`}
           >
-            <span
-              className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-xs border border-white/45 shadow-2xs shrink-0"
-              style={{ backgroundColor: palette.primaryColor }}
-            />
-            <span
-              className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-xs border border-white/45 shadow-2xs shrink-0"
-              style={{ backgroundColor: palette.secondaryColor }}
-            />
+            {/* Indicador dual de color de la paleta */}
+            <span className="flex w-7 h-4 sm:w-8 sm:h-4.5 rounded-full overflow-hidden shadow-[inset_0_0_0_1px_rgba(33,28,29,0.14)]">
+              <span
+                className="w-1/2 h-full"
+                style={{ backgroundColor: palette.primaryColor }}
+              />
+              <span
+                className="w-1/2 h-full"
+                style={{ backgroundColor: palette.secondaryColor }}
+              />
+            </span>
           </button>
         );
       })}
