@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { FadeIn } from "../animations/FadeIn";
 import { PaletteDetail } from "../custom-section/PaletteDetail";
 import { PaletteScene } from "../custom-section/PaletteScene";
 import { COLOR_PALETTES } from "@/data/palettes";
@@ -18,23 +19,28 @@ export function CustomSection() {
   return (
     <section className="py-14 sm:py-20 bg-ivory relative overflow-hidden border-t border-beige/60">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Encabezado compacto en una sola línea */}
-        <div className="text-center mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <span className="h-px w-6 bg-beige" />
-            <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] font-medium text-burgundy">
-              Línea Personalización
-            </span>
-            <span className="h-px w-6 bg-beige" />
-          </div>
+        {/* Introducción editorial alineada a la izquierda (lenguaje visual de Nuestra historia) */}
+        <div className="flex flex-col items-start text-left mb-8 sm:mb-10">
+          <FadeIn delay={0.1} direction="up" distance={16}>
+            <div className="inline-flex items-center gap-2 mb-3">
+              <span className="h-px w-6 bg-beige" />
+              <span className="text-xs uppercase tracking-[0.24em] font-medium text-burgundy">
+                Línea Personalización
+              </span>
+            </div>
+          </FadeIn>
 
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-tight tracking-tight text-charcoal sm:whitespace-nowrap">
-            Tu mandil a medida
-          </h2>
+          <FadeIn delay={0.2} direction="up" distance={20}>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.14] text-charcoal sm:whitespace-nowrap">
+              Tu mandil <span className="italic text-burgundy">a medida</span>
+            </h2>
+          </FadeIn>
 
-          <p className="mt-2.5 text-sm sm:text-base text-charcoal/70 font-light max-w-xl mx-auto">
-            Explora nuestras combinaciones de color y personaliza tu mandil desde 1 pieza.
-          </p>
+          <FadeIn delay={0.3} direction="up" distance={20}>
+            <p className="mt-4 text-base sm:text-lg text-charcoal/80 leading-relaxed font-light max-w-2xl">
+              Explora nuestras combinaciones de color y personaliza tu mandil desde 1 pieza.
+            </p>
+          </FadeIn>
         </div>
 
         {/* Bloque compacto integrado */}
