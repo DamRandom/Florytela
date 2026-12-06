@@ -18,7 +18,7 @@ export function PaletteSelector({
     <div
       role="tablist"
       aria-label="Paletas de colores"
-      className="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2"
+      className="absolute right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-end gap-2"
     >
       {palettes.map((palette, index) => {
         const isSelected = activeIndex === index;
@@ -31,7 +31,7 @@ export function PaletteSelector({
             aria-label={`Seleccionar paleta ${palette.name}`}
             title={palette.name}
             onClick={() => onChange(index)}
-            className={`group flex items-center justify-center gap-1.5 w-14 sm:w-16 h-9 sm:h-10 px-2.5 border-0 outline-none transition-all duration-300 cursor-pointer rounded-l-sm backdrop-blur-[18px] backdrop-saturate-[125%] ${
+            className={`group flex items-center justify-start gap-1.5 w-16 sm:w-[4.5rem] h-9 sm:h-10 pl-2.5 pr-4 sm:pl-3 sm:pr-4.5 border-0 outline-none transition-all duration-300 cursor-pointer rounded-l-sm backdrop-blur-[18px] backdrop-saturate-[125%] ${
               isSelected
                 ? "bg-white/36 shadow-md"
                 : "bg-white/24 hover:bg-white/32 shadow-sm"
