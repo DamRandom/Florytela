@@ -1,192 +1,101 @@
-﻿"use client";
+"use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ColorPalette } from "@/types";
 
 interface PaletteDetailProps {
   palette: ColorPalette;
-  index: number;
+  whatsappLink: string;
 }
 
-export function PaletteDetail({
-  palette,
-  index,
-}: PaletteDetailProps) {
+export function PaletteDetail({ palette, whatsappLink }: PaletteDetailProps) {
   const swatches = palette.swatches ?? [];
 
   return (
-    <div className="lg:col-span-6 flex flex-col justify-center h-full">
+    <div className="flex flex-col justify-center h-full">
       <AnimatePresence mode="wait">
         <motion.div
           key={palette.id}
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
           className="w-full"
         >
-          {/* ─────────────────────────────────────────
-              CABECERA EDITORIAL
-          ───────────────────────────────────────── */}
+          {/* Cabecera */}
+          <span className="block text-[10px] uppercase tracking-[0.24em] text-taupe font-medium mb-1.5">
+            Combinación seleccionada
+          </span>
 
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-burgundy" />
+          <h3 className="font-serif text-2xl sm:text-3xl text-charcoal font-normal leading-tight tracking-tight">
+            {palette.name}
+          </h3>
 
-                <span className="text-[10px] uppercase tracking-[0.28em] font-medium text-taupe">
-                  Paleta 0{index + 1}
-                </span>
-              </div>
+          {palette.philosophyQuote && (
+            <p className="mt-1.5 text-[10px] uppercase tracking-[0.18em] font-medium text-burgundy">
+              {palette.philosophyQuote}
+            </p>
+          )}
 
-              <span className="text-[9px] uppercase tracking-[0.2em] text-taupe/70">
-                Florytela
-              </span>
-            </div>
-
-            <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-charcoal font-normal leading-[1.05] tracking-tight uppercase max-w-xl">
-              {palette.magazineTitle || palette.name}
-            </h3>
-
-            {palette.philosophyQuote && (
-              <p className="mt-3 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium text-burgundy leading-relaxed max-w-xl">
-                {palette.philosophyQuote}
-              </p>
-            )}
-          </div>
-
-          {/* ─────────────────────────────────────────
-              LÍNEA EDITORIAL
-          ───────────────────────────────────────── */}
-
-          <div className="mt-5 h-px bg-beige/70 w-full" />
-
-          {/* ─────────────────────────────────────────
-              DESCRIPCIÓN PRINCIPAL
-          ───────────────────────────────────────── */}
-
+          {/* Descripción concisa */}
           {palette.harmonyDescription && (
-            <div className="mt-5">
-              <div className="flex items-center gap-3 mb-2.5">
-                <span className="text-[9px] uppercase tracking-[0.22em] text-taupe font-medium">
-                  Concepto
-                </span>
-
-                <span className="h-px w-8 bg-beige" />
-              </div>
-
-              <p className="text-xs sm:text-sm text-charcoal/75 font-light leading-[1.75] max-w-xl">
-                {palette.harmonyDescription}
-              </p>
-            </div>
+            <p className="mt-4 text-xs sm:text-sm text-charcoal/75 font-light leading-relaxed">
+              {palette.harmonyDescription}
+            </p>
           )}
 
-          {/* ─────────────────────────────────────────
-              POR QUÉ ELEGIRLO
-          ───────────────────────────────────────── */}
-
-          {palette.whyChooseDescription && (
-            <div className="mt-5 pl-4 border-l border-burgundy/40">
-              <span className="block text-[9px] uppercase tracking-[0.22em] text-burgundy font-medium mb-2">
-                Por qué elegirlo
-              </span>
-
-              <p className="text-xs sm:text-sm text-charcoal/70 font-light leading-[1.7] max-w-xl">
-                {palette.whyChooseDescription}
-              </p>
-            </div>
-          )}
-
-          {/* ─────────────────────────────────────────
-              PALETA CROMÁTICA
-          ───────────────────────────────────────── */}
-
+          {/* Composición cromática compacta */}
           {swatches.length > 0 && (
-            <div className="mt-6 pt-5 border-t border-beige/60">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[9px] uppercase tracking-[0.22em] text-taupe font-medium">
-                  Composición cromática
-                </span>
-
-                <span className="text-[8px] uppercase tracking-[0.16em] text-taupe/60">
-                  {swatches.length} tonos
-                </span>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
-                {swatches.map((swatch, idx) => (
-                  <motion.div
-                    key={`${palette.id}-swatch-${idx}`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.3,
-                      delay: 0.08 + idx * 0.05,
-                    }}
-                    className="flex flex-col items-center gap-1.5 group"
-                  >
-                    <div className="relative w-full aspect-4/3 border border-beige/80 shadow-2xs overflow-hidden transition-transform duration-300 group-hover:scale-[1.04]">
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          backgroundColor: swatch.hex,
-                        }}
-                      />
-
-                      <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[8px_8px]" />
-                    </div>
-
-                    <div className="text-center w-full">
-                      <span className="block text-[8px] sm:text-[9px] font-medium text-charcoal uppercase tracking-[0.06em] truncate">
-                        {swatch.name}
-                      </span>
-
-                      <span className="block text-[7px] sm:text-[8px] text-taupe font-light truncate mt-0.5">
-                        {swatch.role}
-                      </span>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+            <div className="mt-5 pt-4 border-t border-beige/60 grid grid-cols-2 gap-3">
+              {swatches.map((swatch, idx) => (
+                <div
+                  key={`${palette.id}-swatch-${idx}`}
+                  className="flex items-center gap-3 p-2.5 bg-cream/60 border border-beige/70"
+                >
+                  <span
+                    className="w-8 h-8 shrink-0 border border-black/10"
+                    style={{ backgroundColor: swatch.hex }}
+                  />
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-medium text-charcoal truncate">
+                      {swatch.name}
+                    </span>
+                    <span className="block text-[10px] text-taupe font-light truncate">
+                      {swatch.role}
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
 
-          {/* ─────────────────────────────────────────
-              CONSTRUCCIÓN / TEXTIL
-          ───────────────────────────────────────── */}
-
+          {/* Especificación breve */}
           {palette.textileSpecs && (
-            <div className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 items-start">
-              <div className="pt-0.5">
-                <span className="block w-8 h-8 border border-beige items-center justify-center">
-                  <span className="w-2.5 h-2.5 rounded-full border border-taupe" />
-                </span>
-              </div>
-
-              <div>
-                <span className="block text-[9px] uppercase tracking-[0.22em] text-taupe font-medium mb-1.5">
-                  Construcción & textil
-                </span>
-
-                <p className="text-[10px] sm:text-xs text-charcoal/65 font-light leading-[1.65]">
-                  {palette.textileSpecs}
-                </p>
-              </div>
-            </div>
+            <p className="mt-4 text-[11px] sm:text-xs text-taupe font-light leading-relaxed border-l-2 border-beige pl-3">
+              {palette.textileSpecs}
+            </p>
           )}
 
-          {/* ─────────────────────────────────────────
-              NOTA FINAL / FIRMA
-          ───────────────────────────────────────── */}
+          {/* Acciones */}
+          <div className="mt-6 pt-5 border-t border-beige/60 flex flex-row items-center gap-3">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center bg-burgundy hover:bg-burgundy-deep text-ivory py-3 px-5 text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-300 text-center"
+            >
+              Consultar por WhatsApp
+            </a>
 
-          {palette.bottomNote && (
-            <div className="mt-6 pt-4 border-t border-beige/50">
-              <p className="text-[8px] sm:text-[9px] uppercase tracking-[0.16em] text-taupe/80 leading-[1.7]">
-                {palette.bottomNote}
-              </p>
-            </div>
-          )}
+            <Link
+              href="/catalogo"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center bg-ivory hover:bg-burgundy text-charcoal hover:text-ivory py-3 px-5 text-xs uppercase tracking-[0.14em] font-medium border border-beige hover:border-burgundy transition-colors duration-300 text-center"
+            >
+              Ver catálogo
+            </Link>
+          </div>
         </motion.div>
       </AnimatePresence>
     </div>

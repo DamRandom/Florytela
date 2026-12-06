@@ -137,21 +137,21 @@ export function Hero() {
                 href="/linea/fast"
                 className="hover:text-burgundy transition-colors py-1"
               >
-                01 Fast
+                Fast
               </Link>
               <span className="w-1 h-1 rounded-full bg-beige" />
               <Link
                 href="/linea/personalizacion"
                 className="hover:text-burgundy transition-colors font-medium text-taupe py-1"
               >
-                02 Personalización
+                Personalización
               </Link>
               <span className="w-1 h-1 rounded-full bg-beige" />
               <Link
                 href="/linea/deluxe"
                 className="hover:text-burgundy transition-colors py-1"
               >
-                03 Deluxe
+                Deluxe
               </Link>
             </motion.div>
           </div>

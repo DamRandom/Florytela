@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -51,7 +51,7 @@ export function LinesSection() {
             {/* Controles mobile */}
             <div className="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto">
               <span className="text-xs text-taupe font-light lg:hidden">
-                Desliza para ver los 3 estilos →
+                Desliza para ver los 3 estilos
               </span>
               <div className="flex items-center gap-2 lg:hidden">
                 <button
