@@ -103,7 +103,6 @@ export function Navbar() {
               >
                 {lineaLinks.map((link) => {
                   const isActive = pathname === link.href;
-                  const isDeluxeLink = link.href === "/linea/deluxe";
                   return (
                     <Link
                       key={link.href}
@@ -117,9 +116,6 @@ export function Navbar() {
                           : "text-charcoal/80 hover:text-burgundy hover:bg-beige-light/60"
                       )}
                     >
-                      {isActive && isDeluxeLink && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-300 animate-pulse" />
-                      )}
                       <span>{link.label}</span>
                     </Link>
                   );
