@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,15 +12,27 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(64);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const measure = () => setHeaderHeight(Math.round(el.getBoundingClientRect().height));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [scrolled, mobileMenuOpen]);
 
   const whatsappHref = createWhatsAppLink({ type: "general" });
 
@@ -53,13 +65,14 @@ export function Navbar() {
   return (
     <>
       <header
+        ref={headerRef}
         className={cn(
           "fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-out",
           scrolled || mobileMenuOpen
             ? "bg-ivory/95 backdrop-blur-md shadow-xs border-b border-beige-light py-3 sm:py-3.5"
             : isDarkNav
             ? "bg-[#120406]/85 backdrop-blur-md border-b border-[#550B14]/40 py-3 sm:py-3.5 shadow-md"
-            : "bg-transparent py-4 sm:py-6"
+            : "bg-transparent py-3.5 sm:py-5"
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -172,15 +185,17 @@ export function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile Menu Toggle - Touch friendly min 44px */}
+            {/* Mobile Menu Toggle - Touch friendly 44x44px */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={cn(
-                "p-2.5 -mr-1.5 lg:hidden focus:outline-none active:scale-90 transition-all rounded-md",
+                "w-11 h-11 -mr-1.5 flex items-center justify-center lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/60 active:scale-95 transition-all rounded-md cursor-pointer",
                 isDarkNav
                   ? "text-rose-200 hover:text-white"
                   : "text-charcoal hover:text-burgundy"
               )}
+              aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -193,16 +208,17 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed inset-0 top-[56px] z-30 bg-ivory/98 backdrop-blur-2xl border-t border-beige/60 lg:hidden flex flex-col justify-between p-5 sm:p-7 overflow-y-auto pb-safe"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            style={{ top: `${headerHeight}px` }}
+            className="fixed inset-x-0 bottom-0 z-30 bg-ivory/98 backdrop-blur-2xl border-t border-beige/60 lg:hidden flex flex-col justify-between p-5 sm:p-7 overflow-y-auto pb-safe"
           >
             <div className="flex flex-col gap-6 pt-1">
               {/* Las tres líneas */}
               <div>
-                <span className="text-[10px] uppercase tracking-[0.24em] text-taupe font-medium block mb-2">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-taupe font-medium block mb-2">
                   Colecciones & Líneas
                 </span>
                 <nav className="flex flex-col">
@@ -224,7 +240,7 @@ export function Navbar() {
                           href={link.href}
                           onClick={() => setMobileMenuOpen(false)}
                           className={cn(
-                            "flex items-center justify-between py-3.5 border-b border-beige/60 active:bg-beige-light/40 transition-all px-1.5 -mx-1.5 rounded-sm",
+                            "flex items-center justify-between min-h-[56px] py-3.5 border-b border-beige/60 active:bg-beige-light/40 transition-all px-1.5 -mx-1.5 rounded-sm",
                             isActive
                               ? "text-burgundy font-semibold"
                               : "text-charcoal active:text-burgundy"
@@ -234,12 +250,12 @@ export function Navbar() {
                             <span className="font-serif text-xl sm:text-2xl block">
                               {link.label}
                             </span>
-                            <span className="text-[11px] text-taupe font-light block">
+                            <span className="text-xs text-taupe font-light block">
                               {labels[link.href]}
                             </span>
                           </div>
                           <span className="text-xs uppercase tracking-wider font-medium text-burgundy">
-                            {isActive ? "Activo" : "Ver →"}
+                            {isActive ? "Activo" : "Explorar"}
                           </span>
                         </Link>
                       </motion.div>
@@ -250,10 +266,10 @@ export function Navbar() {
 
               {/* Links secundarios */}
               <div>
-                <span className="text-[10px] uppercase tracking-[0.24em] text-taupe font-medium block mb-2">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-taupe font-medium block mb-2">
                   Navegación
                 </span>
-                <nav className="grid grid-cols-2 gap-2">
+                <nav className="grid grid-cols-2 gap-2.5">
                   {otherLinks.map((link, idx) => (
                     <motion.div
                       key={link.href}
@@ -265,7 +281,7 @@ export function Navbar() {
                         href={link.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
-                          "block p-3 border border-beige/70 bg-beige-light/20 text-xs text-charcoal active:bg-burgundy active:text-ivory uppercase tracking-wider font-medium transition-all text-center",
+                          "flex items-center justify-center min-h-[48px] px-3 py-3 border border-beige/70 bg-beige-light/20 text-xs text-charcoal active:bg-burgundy active:text-ivory uppercase tracking-wider font-medium transition-all text-center",
                           pathname === link.href &&
                             "border-burgundy text-burgundy font-semibold bg-ivory shadow-2xs"
                         )}
@@ -283,7 +299,7 @@ export function Navbar() {
               <Link
                 href="/catalogo"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center bg-burgundy hover:bg-burgundy-deep text-ivory py-3.5 text-xs uppercase tracking-[0.14em] font-medium transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-xs"
+                className="w-full min-h-[48px] text-center bg-burgundy hover:bg-burgundy-deep text-ivory py-3.5 text-xs uppercase tracking-[0.14em] font-medium transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-xs"
               >
                 <span>Ver catálogo completo</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -294,12 +310,12 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center border border-beige hover:border-burgundy bg-ivory text-charcoal py-3 text-xs uppercase tracking-[0.14em] font-medium transition-all active:scale-[0.98]"
+                className="w-full min-h-[48px] text-center border border-beige hover:border-burgundy bg-ivory text-charcoal py-3 text-xs uppercase tracking-[0.14em] font-medium transition-all active:scale-[0.98] inline-flex items-center justify-center"
               >
                 <span>WhatsApp Atelier</span>
               </a>
 
-              <div className="flex justify-between items-center text-[10px] text-taupe pt-1 px-1">
+              <div className="flex justify-between items-center text-[11px] text-taupe pt-1 px-1">
                 <span>{SITE_CONFIG.location}</span>
                 <span>{SITE_CONFIG.instagramHandle}</span>
               </div>

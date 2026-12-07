@@ -24,7 +24,7 @@ export function BusinessSection() {
               <div className="relative">
 
                 {/* Imagen principal */}
-                <div className="relative aspect-4/5 w-full max-w-lg bg-beige-light border border-beige shadow-lg overflow-hidden">
+                <div className="relative aspect-[4/3.6] sm:aspect-4/5 w-full max-w-lg bg-beige-light border border-beige shadow-lg overflow-hidden">
                   <Image
                     src="/images/business-team.png"
                     alt="Equipo uniformado con mandiles Florytela"
@@ -32,11 +32,18 @@ export function BusinessSection() {
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-center hover:scale-[1.02] transition-transform duration-700"
                   />
+
+                  {/* Badge contenido dentro del marco en móvil para no tocar el borde del viewport */}
+                  <div className="sm:hidden absolute bottom-3 right-3 bg-burgundy text-ivory px-4 py-2.5 shadow-md">
+                    <span className="text-[11px] uppercase tracking-[0.18em] text-beige font-medium">
+                      Pedidos por mayor
+                    </span>
+                  </div>
                 </div>
 
-                {/* Pequeño detalle editorial */}
-                <div className="absolute -bottom-6 -right-4 sm:-right-8 bg-burgundy text-ivory px-5 py-4 shadow-lg">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-beige font-medium">
+                {/* Pequeño detalle editorial — tablet/desktop */}
+                <div className="hidden sm:block absolute -bottom-5 -right-4 lg:-right-6 bg-burgundy text-ivory px-5 py-4 shadow-lg">
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-beige font-medium">
                     Pedidos por mayor
                   </span>
                 </div>
@@ -78,7 +85,7 @@ export function BusinessSection() {
               delay={0.4}
               direction="up"
               distance={20}
-              className="mt-10"
+              className="mt-8 sm:mt-10 w-full sm:w-auto"
             >
               <CTAButton
                 href={whatsappB2BHref}
@@ -87,6 +94,7 @@ export function BusinessSection() {
                 variant="secondary"
                 size="md"
                 icon={<ArrowRight className="w-4 h-4" />}
+                className="w-full sm:w-auto min-h-[46px]"
               >
                 Consultar para negocios
               </CTAButton>

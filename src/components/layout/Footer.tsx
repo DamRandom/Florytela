@@ -38,7 +38,7 @@ export function Footer() {
       {/* Cuerpo principal */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8">
         {/* Grid principal: 2 col en móvil/tablet → 12 col en desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-12 gap-y-8 sm:gap-y-10 gap-x-6 sm:gap-x-8 lg:gap-x-12">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-y-8 sm:gap-y-10 gap-x-5 sm:gap-x-8 lg:gap-x-12">
           {/* Col 1 — Marca & Redes */}
           <div className="col-span-2 lg:col-span-4 flex flex-col items-start">
             <Link href="/" className="group flex flex-col items-start focus:outline-none">
@@ -54,36 +54,36 @@ export function Footer() {
               Mandiles de autor con elegancia, calidez y personalización. Confeccionados en Lima, Perú.
             </p>
 
-            {/* Redes sociales */}
-            <div className="mt-5 flex items-center gap-2">
+            {/* Redes sociales — áreas táctiles 44x44px en móvil */}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <a
                 href={SITE_CONFIG.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 border border-beige hover:border-burgundy/60 hover:text-burgundy text-charcoal/60 flex items-center justify-center transition-all duration-300 active:scale-95"
+                className="w-11 h-11 sm:w-9 sm:h-9 border border-beige hover:border-burgundy/60 hover:text-burgundy text-charcoal/70 flex items-center justify-center transition-all duration-300 active:scale-95"
                 aria-label="Instagram de Florytela"
               >
-                <InstagramIcon className="w-3.5 h-3.5" />
+                <InstagramIcon className="w-4 h-4" />
               </a>
               <a
                 href={SITE_CONFIG.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 border border-beige hover:border-burgundy/60 hover:text-burgundy text-charcoal/60 flex items-center justify-center transition-all duration-300 active:scale-95"
+                className="w-11 h-11 sm:w-9 sm:h-9 border border-beige hover:border-burgundy/60 hover:text-burgundy text-charcoal/70 flex items-center justify-center transition-all duration-300 active:scale-95"
                 aria-label="TikTok de Florytela"
               >
-                <TikTokIcon className="w-3.5 h-3.5" />
+                <TikTokIcon className="w-4 h-4" />
               </a>
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 border border-beige hover:border-burgundy/60 hover:text-burgundy text-charcoal/60 flex items-center justify-center transition-all duration-300 active:scale-95"
+                className="w-11 h-11 sm:w-9 sm:h-9 border border-beige hover:border-burgundy/60 hover:text-burgundy text-charcoal/70 flex items-center justify-center transition-all duration-300 active:scale-95"
                 aria-label="WhatsApp de Florytela"
               >
-                <Phone className="w-3.5 h-3.5" />
+                <Phone className="w-4 h-4" />
               </a>
-              <span className="ml-1 text-[11px] text-taupe/80 font-light tracking-wide">
+              <span className="ml-0.5 text-xs text-taupe font-light tracking-wide">
                 {SITE_CONFIG.instagramHandle}
               </span>
             </div>
@@ -91,17 +91,17 @@ export function Footer() {
 
           {/* Col 2 — Nuestras Líneas */}
           <div className="col-span-1 lg:col-span-3">
-            <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
+            <h4 className="text-[11px] uppercase tracking-[0.22em] font-semibold text-burgundy mb-3 sm:mb-4">
               Nuestras líneas
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="space-y-0.5 sm:space-y-2.5">
               {PRODUCT_LINES.map((line) => (
                 <li key={line.id}>
                   <Link
                     href={line.href}
-                    className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-1 sm:py-0.5"
+                    className="group flex items-center gap-2 text-xs text-charcoal/70 hover:text-burgundy transition-colors min-h-[40px] sm:min-h-0 sm:py-0.5"
                   >
-                    <span className="w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
+                    <span className="w-2.5 sm:w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
                     <span className="font-light">{line.name}</span>
                   </Link>
                 </li>
@@ -109,9 +109,9 @@ export function Footer() {
               <li>
                 <Link
                   href="/catalogo"
-                  className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-1 sm:py-0.5"
+                  className="group flex items-center gap-2 text-xs text-charcoal/70 hover:text-burgundy transition-colors min-h-[40px] sm:min-h-0 sm:py-0.5"
                 >
-                  <span className="w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
+                  <span className="w-2.5 sm:w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
                   <span className="font-light">Catálogo completo</span>
                 </Link>
               </li>
@@ -120,17 +120,17 @@ export function Footer() {
 
           {/* Col 3 — Atelier */}
           <div className="col-span-1 lg:col-span-2">
-            <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
+            <h4 className="text-[11px] uppercase tracking-[0.22em] font-semibold text-burgundy mb-3 sm:mb-4">
               Atelier
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="space-y-0.5 sm:space-y-2.5">
               {NAV_LINKS.filter((l) => ["/", "/nosotros", "/contacto"].includes(l.href)).map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 text-xs text-charcoal/65 hover:text-burgundy transition-colors py-1 sm:py-0.5"
+                    className="group flex items-center gap-2 text-xs text-charcoal/70 hover:text-burgundy transition-colors min-h-[40px] sm:min-h-0 sm:py-0.5"
                   >
-                    <span className="w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
+                    <span className="w-2.5 sm:w-3 h-px bg-beige/80 group-hover:bg-burgundy/50 transition-colors shrink-0" />
                     <span className="font-light">{link.label}</span>
                   </Link>
                 </li>
@@ -140,22 +140,22 @@ export function Footer() {
 
           {/* Col 4 — Contacto directo */}
           <div className="col-span-2 lg:col-span-3 pt-6 sm:pt-0 border-t border-beige/50 sm:border-t-0">
-            <h4 className="text-[10px] uppercase tracking-[0.26em] font-semibold text-burgundy mb-4">
+            <h4 className="text-[11px] uppercase tracking-[0.22em] font-semibold text-burgundy mb-3 sm:mb-4">
               Contacto directo
             </h4>
-            <p className="text-xs text-charcoal/60 font-light leading-relaxed mb-4 max-w-xs">
+            <p className="text-xs text-charcoal/65 font-light leading-relaxed mb-4 max-w-xs">
               Pedidos, dudas y personalizaciones únicamente por WhatsApp.
             </p>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-burgundy hover:bg-burgundy-deep text-ivory text-[11px] uppercase tracking-[0.14em] font-medium px-4 py-2.5 transition-all duration-300 shadow-xs active:scale-[0.97]"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-deep text-ivory text-xs uppercase tracking-[0.14em] font-medium px-5 py-2.5 transition-all duration-300 shadow-xs active:scale-[0.97]"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>Escribir por WhatsApp</span>
             </a>
-            <p className="mt-3 text-[10px] text-taupe/65 font-light">
+            <p className="mt-3 text-[11px] text-taupe/75 font-light">
               {SITE_CONFIG.location} · {SITE_CONFIG.workshopHours}
             </p>
           </div>

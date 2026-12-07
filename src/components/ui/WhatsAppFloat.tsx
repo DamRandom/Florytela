@@ -31,7 +31,8 @@ export function WhatsAppFloat() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 sm:bottom-6 right-3.5 sm:right-6 z-50 flex items-end flex-col gap-2 pointer-events-auto pb-safe">
+    <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-40 flex items-end flex-col gap-2 pointer-events-none pb-safe">
+      {/* Tooltip solo en pantallas sm+ para no obstruir contenido móvil */}
       <AnimatePresence>
         {showTooltip && (
           <motion.div
@@ -39,25 +40,26 @@ export function WhatsAppFloat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.3 }}
-            className="relative bg-ivory border border-beige text-charcoal shadow-xl rounded-xl p-3 sm:p-3.5 max-w-[280px] sm:max-w-xs text-xs"
+            className="hidden sm:block pointer-events-auto relative bg-ivory border border-beige text-charcoal shadow-xl rounded-xl p-3.5 max-w-xs text-xs"
           >
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 setShowTooltip(false);
               }}
-              className="absolute top-2 right-2 text-taupe hover:text-charcoal p-1 transition-colors"
+              className="absolute top-2 right-2 text-taupe hover:text-charcoal p-1 transition-colors cursor-pointer"
               aria-label="Cerrar mensaje"
             >
               <X className="w-3.5 h-3.5" />
             </button>
             <div className="flex items-start gap-2.5 pr-4">
-              <div className="w-2 h-2 rounded-full bg-emerald-600 mt-1 animate-pulse shrink-0" />
+              <div className="w-2 h-2 rounded-full bg-emerald-600 mt-1 shrink-0" />
               <div>
                 <p className="font-serif font-medium text-sm text-burgundy">
                   Florytela · Atelier
                 </p>
-                <p className="text-charcoal/75 mt-0.5 leading-relaxed text-[11px] sm:text-xs">
+                <p className="text-charcoal/75 mt-0.5 leading-relaxed text-xs">
                   ¿Tienes dudas sobre nuestros mandiles o líneas? Conversa directamente con nosotros.
                 </p>
               </div>
@@ -66,6 +68,7 @@ export function WhatsAppFloat() {
         )}
       </AnimatePresence>
 
+      {/* En móvil: botón circular discreto de 48x48px; en desktop: pill editorial */}
       <motion.a
         href={whatsappHref}
         target="_blank"
@@ -73,20 +76,14 @@ export function WhatsAppFloat() {
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.92 }}
-        className="flex items-center gap-2.5 sm:gap-3 bg-burgundy hover:bg-burgundy-deep text-ivory px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full shadow-xl border border-beige/40 group transition-all duration-300 active:scale-95"
+        whileTap={{ scale: 0.94 }}
+        className="pointer-events-auto flex items-center justify-center sm:gap-2.5 w-12 h-12 sm:w-auto sm:h-auto bg-burgundy hover:bg-burgundy-deep text-ivory sm:px-4 sm:py-3 rounded-full shadow-lg border border-beige/35 group transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/70 focus-visible:ring-offset-2"
         aria-label="Contactar por WhatsApp"
       >
-        <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-beige opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-beige"></span>
-        </span>
-        <span className="text-[11px] sm:text-xs uppercase tracking-wider font-medium inline-block">
+        <span className="hidden sm:inline-block text-xs uppercase tracking-wider font-medium">
           WhatsApp
         </span>
-        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-ivory/10 flex items-center justify-center group-hover:bg-ivory/20 transition-colors">
-          <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-ivory" />
-        </div>
+        <MessageCircle className="w-5 h-5 sm:w-4 sm:h-4 text-ivory" />
       </motion.a>
     </div>
   );

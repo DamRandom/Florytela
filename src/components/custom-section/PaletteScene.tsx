@@ -45,7 +45,9 @@ interface Particle {
 
 interface PendingEmission {
   delay: number;
+  originXRatio: number;
   originYRatio: number;
+  fromBottom: boolean;
   rgb: [number, number, number];
 }
 
@@ -101,12 +103,15 @@ function createParticle(
   x: number,
   y: number,
   rgb: [number, number, number],
-  isRelease: boolean
+  isRelease: boolean,
+  fromBottom = false
 ): Particle {
   const size = rand(1.2, 3.6);
-  // Gentle organic release from the right tab (no burst/explosion) vs ambient drift
+  // Gentle organic release from the active tab (right edge or bottom strip on mobile) vs ambient drift
   const initialAngle = isRelease
-    ? rand(Math.PI * 0.68, Math.PI * 1.32)
+    ? fromBottom
+      ? rand(-Math.PI * 0.82, -Math.PI * 0.18)
+      : rand(Math.PI * 0.68, Math.PI * 1.32)
     : rand(0, Math.PI * 2);
   const initialSpeed = isRelease ? rand(6, 15) : rand(3, 9);
   const baseSpeed = rand(4, 12.5);
@@ -296,13 +301,17 @@ export function PaletteScene({
       for (const item of pendingRef.current) {
         item.delay -= dt;
         if (item.delay <= 0) {
-          const spawnX = width - rand(6, 16);
-          const spawnY = Math.min(
-            height - 20,
-            Math.max(20, height * item.originYRatio + rand(-12, 12))
-          );
+          const spawnX = item.fromBottom
+            ? Math.min(width - 20, Math.max(20, width * item.originXRatio + rand(-12, 12)))
+            : width - rand(6, 16);
+          const spawnY = item.fromBottom
+            ? height - rand(18, 30)
+            : Math.min(
+                height - 20,
+                Math.max(20, height * item.originYRatio + rand(-12, 12))
+              );
           particlesRef.current.push(
-            createParticle(spawnX, spawnY, item.rgb, true)
+            createParticle(spawnX, spawnY, item.rgb, true, item.fromBottom)
           );
         } else {
           remainingPending.push(item);
@@ -445,8 +454,17 @@ export function PaletteScene({
 
     if (reducedMotionRef.current) return;
 
-    const originYRatio =
-      (50 + (activeIndex - (palettes.length - 1) / 2) * 9.5) / 100;
+    const isBottomMobile =
+      palettes.length > 4 &&
+      typeof window !== "undefined" &&
+      window.innerWidth < 640;
+
+    const originXRatio = isBottomMobile
+      ? (activeIndex + 0.5) / palettes.length
+      : 0.95;
+    const originYRatio = isBottomMobile
+      ? 0.92
+      : (50 + (activeIndex - (palettes.length - 1) / 2) * 9.5) / 100;
     const releaseCount = Math.floor(rand(7, 10));
 
     // Cap queued emissions on rapid palette switching to keep density subtle and smooth
@@ -459,7 +477,9 @@ export function PaletteScene({
     for (let i = 0; i < releaseCount; i++) {
       pendingRef.current.push({
         delay: cumulativeDelay,
+        originXRatio,
         originYRatio,
+        fromBottom: isBottomMobile,
         rgb: pickBirthColor(palette),
       });
       cumulativeDelay += rand(0.12, 0.34);
@@ -539,7 +559,9 @@ export function PaletteScene({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="absolute inset-0 z-10 flex items-end justify-center pointer-events-none pr-10 sm:pr-12"
+            className={`absolute inset-0 z-10 flex items-end justify-center pointer-events-none ${
+              palettes.length > 4 ? "pb-16 sm:pb-0 sm:pr-16" : "pr-16 sm:pr-16"
+            }`}
           >
             <div className="relative w-full h-[92%]">
               <Image

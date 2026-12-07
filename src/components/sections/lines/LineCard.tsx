@@ -11,7 +11,9 @@ interface LineCardProps {
 
 export function LineCard({ line }: LineCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const [showDetail, setShowDetail] = useState(false);
   const isDeluxe = line.id === "deluxe";
+  const showingDetail = showDetail || isHovered;
 
   return (
     <article
@@ -30,44 +32,50 @@ export function LineCard({ line }: LineCardProps) {
         }`}
       />
 
-      {/* Imagen con hover crossfade */}
-      <Link
-        href={line.href}
-        className="relative aspect-4/5 w-full overflow-hidden bg-beige-light block select-none"
-        aria-label={`Ver detalles de ${line.name}`}
-      >
-        {/* Foto completa (visible por defecto) */}
-        <Image
-          src={line.imageFull}
-          alt={`${line.name} — Silueta completa`}
-          fill
-          priority={isDeluxe}
-          sizes="(max-width: 640px) 86vw, (max-width: 1024px) 400px, 33vw"
-          className="object-cover object-center transition-all duration-700 ease-out group-hover:opacity-0 group-hover:scale-105"
-        />
+      {/* Imagen con crossfade táctil + hover */}
+      <div className="relative aspect-4/5 w-full overflow-hidden bg-beige-light select-none">
+        <Link
+          href={line.href}
+          className="block relative w-full h-full"
+          aria-label={`Ver detalles de ${line.name}`}
+        >
+          {/* Foto completa */}
+          <Image
+            src={line.imageFull}
+            alt={`${line.name} — Silueta completa`}
+            fill
+            priority={isDeluxe}
+            sizes="(max-width: 768px) 86vw, (max-width: 1024px) 33vw, 33vw"
+            className={`object-cover object-center transition-all duration-700 ease-out ${
+              showingDetail ? "opacity-0 scale-105" : "opacity-100 scale-100"
+            }`}
+          />
 
-        {/* Close-up (visible en hover) */}
-        <Image
-          src={line.imageDetail}
-          alt={`${line.name} — Detalle de textura`}
-          fill
-          sizes="(max-width: 640px) 86vw, (max-width: 1024px) 400px, 33vw"
-          className="object-cover object-center absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out group-hover:scale-105"
-        />
+          {/* Close-up de textura */}
+          <Image
+            src={line.imageDetail}
+            alt={`${line.name} — Detalle de textura`}
+            fill
+            sizes="(max-width: 768px) 86vw, (max-width: 1024px) 33vw, 33vw"
+            className={`object-cover object-center absolute inset-0 transition-all duration-700 ease-out ${
+              showingDetail ? "opacity-100 scale-105" : "opacity-0 scale-100"
+            }`}
+          />
 
-        {/* Gradiente inferior sutil */}
-        <div
-          className={`absolute inset-0 pointer-events-none ${
-            isDeluxe
-              ? "bg-linear-to-t from-charcoal/65 via-transparent to-transparent"
-              : "bg-linear-to-t from-charcoal/45 via-transparent to-transparent"
-          }`}
-        />
+          {/* Gradiente inferior sutil */}
+          <div
+            className={`absolute inset-0 pointer-events-none ${
+              isDeluxe
+                ? "bg-linear-to-t from-charcoal/65 via-transparent to-transparent"
+                : "bg-linear-to-t from-charcoal/45 via-transparent to-transparent"
+            }`}
+          />
+        </Link>
 
         {/* Etiqueta superior limpia */}
-        <div className="absolute top-4 left-4 z-10 pointer-events-none">
+        <div className="absolute top-3.5 left-3.5 z-10 pointer-events-none">
           <span
-            className={`inline-block text-[9.5px] uppercase tracking-[0.2em] px-3 py-1 font-medium ${
+            className={`inline-block text-[11px] uppercase tracking-[0.18em] px-3 py-1 font-medium ${
               isDeluxe
                 ? "bg-burgundy text-ivory"
                 : "bg-ivory/95 text-charcoal border border-beige/70 backdrop-blur-xs"
@@ -77,19 +85,33 @@ export function LineCard({ line }: LineCardProps) {
           </span>
         </div>
 
-        {/* Detalle de textura en la base de la foto */}
-        <div className="absolute bottom-4 left-4 right-4 z-10 pointer-events-none">
-          <span className="text-[11px] text-ivory/90 font-light drop-shadow-xs line-clamp-1">
-            {isHovered ? line.detailLabel : line.subtitle}
+        {/* Pie fotográfico + botón táctil discreto para alternar silueta/textura en pantallas táctiles */}
+        <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 flex items-end justify-between gap-2">
+          <span className="text-xs text-ivory/95 font-light drop-shadow-xs line-clamp-1 pointer-events-none">
+            {showingDetail ? line.detailLabel : line.subtitle}
           </span>
+
+          <button
+            type="button"
+            onClick={() => setShowDetail((prev) => !prev)}
+            aria-pressed={showDetail}
+            aria-label={
+              showDetail
+                ? `Ver silueta completa de ${line.name}`
+                : `Ver detalle de textura de ${line.name}`
+            }
+            className="lg:hidden shrink-0 min-h-[36px] px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] font-medium bg-charcoal/70 hover:bg-charcoal/85 text-ivory backdrop-blur-sm transition-colors cursor-pointer"
+          >
+            {showDetail ? "Silueta" : "Textura"}
+          </button>
         </div>
-      </Link>
+      </div>
 
       {/* Cuerpo informativo */}
-      <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-6">
+      <div className="p-5 sm:p-6 lg:p-7 flex flex-col flex-1 justify-between gap-5 sm:gap-6">
         <div>
           <span
-            className={`block text-[10px] uppercase tracking-[0.24em] font-medium mb-1.5 ${
+            className={`block text-[11px] uppercase tracking-[0.22em] font-medium mb-1.5 ${
               isDeluxe ? "text-burgundy" : "text-taupe"
             }`}
           >
@@ -113,7 +135,7 @@ export function LineCard({ line }: LineCardProps) {
             «{line.tagline}»
           </p>
 
-          <p className="mt-3.5 text-xs sm:text-sm text-charcoal/70 leading-relaxed font-light">
+          <p className="mt-3 text-sm text-charcoal/75 leading-relaxed font-light">
             {line.description}
           </p>
 
@@ -147,7 +169,7 @@ export function LineCard({ line }: LineCardProps) {
         >
           <Link
             href={line.href}
-            className={`w-full text-center py-3.5 px-4 text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 inline-flex items-center justify-center ${
+            className={`w-full min-h-[46px] text-center py-3.5 px-4 text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 inline-flex items-center justify-center ${
               isDeluxe
                 ? "bg-burgundy hover:bg-burgundy-deep text-ivory border border-burgundy"
                 : "bg-ivory hover:bg-burgundy text-charcoal hover:text-ivory border border-beige hover:border-burgundy"
