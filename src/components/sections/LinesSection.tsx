@@ -99,24 +99,26 @@ export function LinesSection() {
           ))}
         </div>
 
-        {/* Indicadores táctiles en teléfono (< 768px) */}
-        <div className="flex justify-center items-center gap-1 mt-2 md:hidden">
-          {PRODUCT_LINES.map((line, idx) => (
-            <button
-              key={line.id}
-              type="button"
-              onClick={() => scrollToIndex(idx)}
-              className="min-w-[36px] min-h-[44px] flex items-center justify-center cursor-pointer"
-              aria-label={`Ir a ${line.name}`}
-              aria-current={activeIndex === idx ? "true" : undefined}
-            >
-              <span
-                className={`block h-1.5 transition-all duration-300 ${
-                  activeIndex === idx ? "w-7 bg-burgundy" : "w-2.5 bg-beige"
-                }`}
-              />
-            </button>
-          ))}
+        {/* Indicadores tipo puntada de costura en teléfono (< 768px) */}
+        <div className="flex justify-center items-center mt-2 md:hidden">
+          <div className="inline-flex items-center justify-center">
+            {PRODUCT_LINES.map((line, idx) => (
+              <button
+                key={line.id}
+                type="button"
+                onClick={() => scrollToIndex(idx)}
+                className="py-3 px-[3px] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-burgundy/40"
+                aria-label={`Ir a ${line.name}`}
+                aria-current={activeIndex === idx ? "true" : undefined}
+              >
+                <span
+                  className={`block h-[3px] transition-[width,background-color] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    activeIndex === idx ? "w-6 bg-burgundy" : "w-2.5 bg-beige"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Footer */}
@@ -127,9 +129,10 @@ export function LinesSection() {
               href={createWhatsAppLink({ type: "general" })}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-burgundy font-medium uppercase tracking-wider underline hover:text-burgundy-deep transition-colors min-h-[40px] sm:min-h-0 inline-flex items-center"
+              className="text-burgundy font-medium uppercase tracking-wider no-underline sm:underline hover:text-burgundy-deep transition-colors min-h-[40px] sm:min-h-0 inline-flex items-center justify-center text-center whitespace-nowrap"
             >
-              Conversa con nosotros por WhatsApp
+              <span className="sm:hidden">Conversa con nosotros</span>
+              <span className="hidden sm:inline">Conversa con nosotros por WhatsApp</span>
             </a>
           </div>
         </FadeIn>
