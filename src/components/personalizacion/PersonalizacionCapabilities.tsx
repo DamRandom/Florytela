@@ -79,11 +79,17 @@ export function PersonalizacionCapabilities() {
           </FadeIn>
         </div>
 
-        {/* Grilla editorial limpia sin numeración ni iconos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border border-beige divide-y md:divide-y-0 md:gap-px bg-beige">
+        {/* Móvil: fila horizontal con peek / Tablet y escritorio: grilla editorial 2 columnas */}
+        <div className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-px overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-6 md:scroll-pl-0 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 no-scrollbar md:border md:border-beige md:bg-beige">
           {CAPABILITIES.map((item, idx) => (
-            <FadeIn key={item.title} delay={idx * 0.06} direction="up" distance={14}>
-              <article className="h-full bg-ivory p-7 sm:p-9 flex flex-col justify-between">
+            <FadeIn
+              key={item.title}
+              delay={idx * 0.06}
+              direction="up"
+              distance={14}
+              className="w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start"
+            >
+              <article className="h-full bg-ivory border border-beige md:border-0 p-6 sm:p-7 md:p-9 flex flex-col justify-between">
                 <div>
                   <span className="block w-6 h-px bg-burgundy/70 mb-5" />
 

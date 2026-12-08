@@ -764,16 +764,16 @@ function WhyDeluxeValueSection() {
           </div>
         </div>
 
-        {/* 3 Pilares editoriales limpios */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-12">
+        {/* 3 Pilares editoriales — móvil: fila horizontal con peek / tablet y desktop: 3 columnas */}
+        <div className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-6 md:scroll-pl-0 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 no-scrollbar mb-12">
           {pilares.map((pilar, idx) => (
             <motion.article
               key={pilar.title}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
+              viewport={{ once: true }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="group bg-white border border-[#550B14]/15 hover:border-burgundy/40 p-7 sm:p-9 shadow-xs transition-colors duration-300 flex flex-col"
+              className="group w-[82vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start bg-white border border-[#550B14]/15 hover:border-burgundy/40 p-6 sm:p-7 md:p-9 shadow-xs transition-colors duration-300 flex flex-col"
             >
               <div className="flex-1">
                 <span className="block w-6 h-px bg-burgundy/65 group-hover:w-10 transition-all duration-300 mb-6" />
@@ -860,11 +860,11 @@ function HauteProfilesSection() {
           </p>
         </div>
 
-        {/* Tabs de perfiles */}
+        {/* Tabs de perfiles — 3 columnas en móvil y desktop */}
         <div
           role="tablist"
           aria-label="Perfiles de oficio Deluxe"
-          className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-8 sm:mb-10"
+          className="grid grid-cols-3 gap-1.5 min-[375px]:gap-2 sm:gap-3 md:gap-4 mb-8 sm:mb-10"
         >
           {ELITE_PROFILES.map((item, idx) => {
             const isSelected = activeProfileIndex === idx;
@@ -875,26 +875,26 @@ function HauteProfilesSection() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveProfileIndex(idx)}
-                className={`relative p-5 sm:p-6 text-left transition-colors duration-250 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/70 ${
+                className={`relative p-2 min-[375px]:p-3 sm:p-5 md:p-6 text-left flex flex-col justify-start transition-colors duration-250 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/70 ${
                   isSelected
                     ? "bg-[#180508] border-[#550B14] text-ivory"
                     : "bg-white border-[#550B14]/15 hover:border-burgundy/40 hover:bg-[#FAF6F4]"
                 }`}
               >
                 <span
-                  className={`block w-5 h-px mb-4 ${
+                  className={`block w-4 md:w-5 h-px mb-2.5 md:mb-4 ${
                     isSelected ? "bg-rose-300/60" : "bg-burgundy/45"
                   }`}
                 />
                 <h3
-                  className={`font-serif text-lg font-medium mb-1.5 leading-snug ${
+                  className={`font-serif text-[13px] min-[375px]:text-sm sm:text-base md:text-lg font-medium mb-1 md:mb-1.5 leading-tight md:leading-snug ${
                     isSelected ? "text-[#FAF7F5]" : "text-charcoal"
                   }`}
                 >
                   {item.trade}
                 </h3>
                 <p
-                  className={`text-[9.5px] uppercase tracking-wider font-semibold ${
+                  className={`text-[8px] min-[375px]:text-[8.5px] sm:text-[9px] md:text-[9.5px] uppercase tracking-normal min-[375px]:tracking-wide md:tracking-wider font-semibold leading-snug break-words ${
                     isSelected ? "text-rose-200/70" : "text-burgundy/75"
                   }`}
                 >
@@ -975,11 +975,11 @@ function HauteProfilesSection() {
                   <span className="text-[9.5px] uppercase tracking-[0.22em] font-semibold text-burgundy block mb-4">
                     Especificaciones de sastrería:
                   </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="flex sm:grid sm:grid-cols-2 gap-3 sm:gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-pl-6 sm:scroll-pl-0 -mx-6 px-6 sm:mx-0 sm:px-0 pb-1 sm:pb-0 no-scrollbar">
                     {profile.specs.map((spec, specIdx) => (
                       <div
                         key={specIdx}
-                        className="p-4 sm:p-5 bg-[#FAF6F4] border border-[#550B14]/15 hover:border-burgundy/35 transition-colors duration-250"
+                        className="w-[78%] min-w-[225px] max-w-[270px] sm:w-auto sm:min-w-0 sm:max-w-none shrink-0 sm:shrink snap-start p-4 sm:p-5 bg-[#FAF6F4] border border-[#550B14]/15 hover:border-burgundy/35 transition-colors duration-250"
                       >
                         <span className="text-[9px] uppercase tracking-[0.18em] font-semibold text-burgundy block mb-1.5">
                           {spec.title}
