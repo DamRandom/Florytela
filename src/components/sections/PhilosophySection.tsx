@@ -17,9 +17,9 @@ export function PhilosophySection() {
           {/* Left: Fotos */}
           <div className="lg:col-span-6 relative">
             <FadeIn direction="right" distance={24} duration={0.75}>
-              <div className="relative">
-                {/* Foto principal — despejada en móvil */}
-                <div className="relative aspect-[4/3.6] sm:aspect-4/5 w-full max-w-lg bg-beige-light border border-beige shadow-lg overflow-hidden">
+              <div className="relative max-w-lg lg:max-w-none mx-auto lg:mx-0 mb-5 sm:mb-0">
+                {/* Foto principal */}
+                <div className="relative aspect-4/5 w-full max-w-lg bg-beige-light border border-beige shadow-lg overflow-hidden">
                   <Image
                     src="/images/philosophy-process.png"
                     alt="Proceso de confección de mandiles Florytela"
@@ -29,46 +29,25 @@ export function PhilosophySection() {
                   />
                 </div>
 
-                {/* Composición móvil: foto de detalle + cita debajo de la foto principal (sin cubrirla) */}
-                <div className="mt-3.5 flex items-stretch gap-3 sm:hidden">
-                  <div className="relative w-24 shrink-0 aspect-square bg-ivory border border-beige overflow-hidden">
-                    <Image
-                      src="/images/philosophy-detail.png"
-                      alt="Detalle de costura y acabados de un mandil Florytela"
-                      fill
-                      sizes="96px"
-                      className="object-cover object-center"
-                    />
-                  </div>
-                  <div className="flex-1 bg-burgundy text-ivory p-4 flex flex-col justify-center">
-                    <p className="font-serif italic text-sm leading-snug">
-                      «Un buen mandil se siente desde el primer día y mejora con el tiempo.»
-                    </p>
-                    <span className="text-[11px] uppercase tracking-widest text-ivory/75 block mt-2">
-                      — Adriana Martínez
-                    </span>
-                  </div>
-                </div>
-
-                {/* Foto de detalle superpuesta — tablet/desktop */}
-                <div className="hidden sm:block absolute -bottom-6 -right-3 lg:-right-6 w-48 lg:w-60 aspect-square bg-ivory border-4 border-ivory shadow-xl overflow-hidden">
+                {/* Foto de detalle superpuesta — abajo a la derecha */}
+                <div className="absolute -bottom-5 sm:-bottom-6 -right-1.5 sm:-right-3 lg:-right-6 w-[34%] min-[390px]:w-[36%] sm:w-48 lg:w-60 aspect-square bg-ivory border-[3px] sm:border-4 border-ivory shadow-xl overflow-hidden z-10">
                   <Image
                     src="/images/philosophy-detail.png"
                     alt="Detalle de costura y acabados de un mandil Florytela"
                     fill
-                    sizes="240px"
+                    sizes="(max-width: 639px) 36vw, (max-width: 1023px) 192px, 240px"
                     className="object-cover object-center"
                   />
                 </div>
 
-                {/* Cita editorial — tablet/desktop */}
-                <div className="hidden sm:block absolute -bottom-6 -left-3 lg:-left-6 bg-burgundy/90 backdrop-blur-md text-ivory p-4 max-w-xs shadow-lg border border-ivory/15 z-10">
-                  <p className="font-serif italic text-base leading-snug">
+                {/* Cita editorial superpuesta — abajo a la izquierda */}
+                <div className="absolute -bottom-5 sm:-bottom-6 -left-1.5 sm:-left-3 lg:-left-6 w-[61%] min-[390px]:w-[59%] sm:w-auto sm:max-w-xs bg-burgundy/90 backdrop-blur-md text-ivory px-3 py-2.5 min-[375px]:p-3.5 sm:p-4 shadow-lg border border-ivory/15 z-10">
+                  <p className="font-serif italic text-[13px] min-[375px]:text-sm sm:text-base leading-snug">
                     «Un buen mandil se siente desde el primer día y mejora con
                     el tiempo.»
                   </p>
 
-                  <span className="text-[11px] uppercase tracking-widest text-ivory/75 block mt-2">
+                  <span className="text-[11px] uppercase tracking-[0.12em] sm:tracking-widest text-ivory/75 block mt-1.5 sm:mt-2">
                     — Adriana Martínez
                   </span>
                 </div>
